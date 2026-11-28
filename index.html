@@ -3,22 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Quantum-TUI v7.8</title>
+<title>Quantum-TUI v8.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg-primary:#0a0e14; --bg-secondary:#0d1117; --bg-panel:#11161d; --bg-hover:#1a2029;
-  --text-primary:#00ff9c; --text-secondary:#7ee787; 
+  --text-primary:#00ff9c; --text-secondary:#7ee787;
   --border-primary:#00ff9c; --border-glow:rgba(0,255,156,0.3);
   --glow:0 0 8px var(--border-glow);
   --text-muted:#6e7681; --text-dim:#484f58;
   --accent-cyan:#39d0d8; --accent-magenta:#ff79c6; --accent-yellow:#ffd580;
   --accent-red:#ff5555; --accent-orange:#ffb86c; --accent-purple:#bd93f9;
-  --border-dim:#30363d; 
+  --border-dim:#30363d;
   --font-mono:'JetBrains Mono','Fira Code','Consolas',monospace;
-  --space-xs:4px; --space-sm:8px; --space-md:16px; --space-lg:24px; --space-xl:32px;
   --transition:150ms ease;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -65,7 +64,7 @@ body.lite-mode .window { box-shadow: none !important; border-color: var(--text-m
   transition: left 250ms cubic-bezier(.2,.8,.2,1), top 250ms cubic-bezier(.2,.8,.2,1),
               width 250ms cubic-bezier(.2,.8,.2,1), height 250ms cubic-bezier(.2,.8,.2,1);
 }
-.window.dragging, .window.resizing { transition: none; }
+.window.dragging { transition: none; }
 .window.focused {
   border-color: var(--border-primary);
   box-shadow: 0 0 20px var(--border-glow), 0 10px 40px rgba(0,0,0,.8);
@@ -80,7 +79,7 @@ body.lite-mode .window { box-shadow: none !important; border-color: var(--text-m
 @keyframes windowIn { from{opacity:0;transform:scale(.95)} to{opacity:1;transform:scale(1)} }
 
 .window-header {
-  display: flex; align-items: center; gap: var(--space-sm);
+  display: flex; align-items: center; gap: 8px;
   padding: 8px 12px; background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-dim);
   border-radius: 6px 6px 0 0; font-size: .8rem; color: var(--text-muted);
@@ -97,8 +96,7 @@ body.lite-mode .window { box-shadow: none !important; border-color: var(--text-m
 .window-dots span:nth-child(2) { background: var(--accent-yellow); }
 .window-dots span:nth-child(3) { background: var(--text-primary); }
 .window-title { flex: 1; text-align: center; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-.window-body { flex: 1; padding: var(--space-md); overflow-y: auto; font-size: .85rem; scrollbar-width: thin; scrollbar-color: var(--border-primary) var(--bg-secondary); user-select: text; }
-.resize-handle { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--border-dim) 50%, var(--border-dim) 60%, transparent 60%, transparent 70%, var(--border-dim) 70%, var(--border-dim) 80%, transparent 80%); }
+.window-body { flex: 1; padding: 16px; overflow-y: auto; font-size: .85rem; scrollbar-width: thin; scrollbar-color: var(--border-primary) var(--bg-secondary); user-select: text; }
 
 #dock {
   position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
@@ -106,7 +104,7 @@ body.lite-mode .window { box-shadow: none !important; border-color: var(--text-m
   border-radius: 14px; padding: 8px 12px;
   display: flex; gap: 8px; z-index: 5000; backdrop-filter: blur(14px);
   box-shadow: 0 8px 32px rgba(0,0,0,.7), var(--glow);
-  align-items: center; 
+  align-items: center;
   max-width: calc(100vw - 24px);
   overflow-x: auto; scrollbar-width: none;
 }
@@ -135,7 +133,7 @@ body.lite-mode .window { box-shadow: none !important; border-color: var(--text-m
 .dock-menu {
   position: fixed; bottom: 80px; right: 20px;
   background: var(--bg-panel); border: 1px solid var(--border-primary);
-  border-radius: 8px; padding: 6px; min-width: 190px;
+  border-radius: 8px; padding: 6px; min-width: 200px;
   box-shadow: 0 0 30px var(--border-glow), 0 10px 40px rgba(0,0,0,.8);
   opacity: 0; transform: translateY(8px) scale(0.98); pointer-events: none; transition: all 200ms cubic-bezier(.34,1.56,.64,1);
   backdrop-filter: blur(14px); z-index: 6000;
@@ -157,7 +155,6 @@ body.lite-mode .window { box-shadow: none !important; border-color: var(--text-m
 
 .piano-key { background: var(--bg-secondary); border: 1px solid var(--border-dim); border-radius: 0 0 5px 5px; cursor: pointer; transition: all 0.1s; position: relative; }
 .piano-key:hover { background: var(--bg-hover); border-color: var(--text-primary); }
-.piano-key.active { background: var(--text-primary); color: var(--bg-primary); transform: scale(0.95); box-shadow: 0 0 15px var(--border-glow); }
 
 .hack-input, .app-input { background: var(--bg-secondary); border: 1px solid var(--border-dim); outline: none; color: var(--text-primary); font-family: var(--font-mono); font-size: 1rem; padding: 10px; width: 100%; border-radius: 4px; margin-bottom: 10px; transition: border 0.2s;}
 .hack-input:focus, .app-input:focus { border-color: var(--text-primary); box-shadow: var(--glow); }
@@ -169,12 +166,8 @@ body.mobile-mode { overflow: auto; }
 body.mobile-mode #desktop { position: relative; overflow: visible; padding: 16px 16px 110px; display: flex; flex-direction: column; gap: 16px; min-height: 100vh; }
 body.mobile-mode .window { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; min-height: 0; transform: none !important; animation: none; margin-bottom: 10px;}
 body.mobile-mode .window.maximized { position: relative !important; width: 100% !important; height: auto !important; top: auto !important; left: auto !important; }
-body.mobile-mode .window .resize-handle { display: none; }
 body.mobile-mode .window-body { max-height: none; overflow: visible; }
-body.mobile-mode #dock { 
-  bottom: 8px; padding: 6px 8px; gap: 4px; border-radius: 16px; 
-  max-width: calc(100vw - 16px); justify-content: flex-start;
-}
+body.mobile-mode #dock { bottom: 8px; padding: 6px 8px; gap: 4px; border-radius: 16px; max-width: calc(100vw - 16px); justify-content: flex-start; }
 body.mobile-mode .dock-btn { width: 40px; height: 40px; font-size: 1.1rem; border-radius: 8px; }
 
 .dpad { display: none; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 150px; margin: 15px auto 0; }
@@ -183,16 +176,63 @@ body.mobile-mode .game-window .dpad { display: grid; }
 .dpad-btn:active { background: var(--text-primary); color: var(--bg-primary); }
 .dpad-empty { visibility: hidden; }
 
-#bootScreen { position: fixed; inset: 0; background: #000; z-index: 20000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-primary); font-family: var(--font-mono); padding: var(--space-lg); transition: opacity 600ms ease; }
+#bootScreen { position: fixed; inset: 0; background: #000; z-index: 20000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-primary); font-family: var(--font-mono); padding: 24px; transition: opacity 600ms ease; }
 #bootScreen.fade-out { opacity: 0; pointer-events: none; }
-.boot-logo { font-size: clamp(6px,1vw,12px); white-space: pre; line-height: 1.1; text-shadow: var(--glow); margin-bottom: var(--space-lg); color: var(--text-primary); }
-.boot-line { margin-bottom: 4px; opacity: 0; animation: bootLine 200ms forwards; }
+.boot-logo { font-size: clamp(6px,1vw,12px); white-space: pre; line-height: 1.1; text-shadow: var(--glow); margin-bottom: 24px; color: var(--text-primary); }
 @keyframes bootLine { to{opacity:1} }
 
-/* NUEVO: estilos para drum machine */
 .drum-cell { height: 22px; cursor: pointer; border-radius: 2px; transition: background 100ms; }
 .drum-cell.on { background: var(--text-primary) !important; box-shadow: 0 0 8px var(--border-glow); }
 .drum-cell.playing { outline: 1px solid var(--accent-yellow); }
+
+/* KIOSK */
+body.kiosk-mode #dock { transform: translateX(-50%) translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; transition: all 300ms cubic-bezier(.34,1.56,.64,1); }
+body.kiosk-mode #kioskBar { display: flex !important; }
+body.kiosk-mode .window-header .window-dots span { display: none; }
+body.kiosk-mode .window-header { cursor: default; }
+body.kiosk-mode .window { border-color: var(--text-primary); }
+body.kiosk-mode .window.focused { box-shadow: 0 0 40px var(--border-glow); }
+body.kiosk-mode #desktop { background: #000; }
+
+#kioskBar {
+  display: none;
+  position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(13,17,23,.95); border: 1px solid var(--border-dim);
+  border-radius: 14px; padding: 8px 12px; gap: 6px;
+  z-index: 5001; backdrop-filter: blur(14px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.7), var(--glow);
+  align-items: center;
+}
+#kioskBar .kiosk-game {
+  background: var(--bg-panel); border: 1px solid var(--border-dim);
+  color: var(--text-primary); width: 44px; height: 44px;
+  border-radius: 8px; font-size: 1.2rem; cursor: pointer;
+  transition: all 150ms;
+}
+#kioskBar .kiosk-game:hover { border-color: var(--border-primary); box-shadow: 0 0 12px var(--border-glow); transform: translateY(-3px); }
+#kioskBar .kiosk-game.active { background: var(--text-primary); color: var(--bg-primary); }
+#kioskBar #kioskExit { background: var(--accent-red); color: #fff; border: none; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-family: var(--font-mono); font-weight: bold; font-size: 0.78rem; transition: all 150ms; }
+#kioskBar #kioskExit:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+/* MODAL */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(10,14,20,.85); backdrop-filter: blur(6px); z-index: 11000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 180ms ease-out; }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+.modal-content { background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: 8px; padding: 22px; max-width: 420px; width: 100%; box-shadow: 0 0 40px var(--border-glow), 0 20px 60px rgba(0,0,0,.8); }
+.modal-title { color: var(--accent-yellow); font-size: 1.05rem; margin-bottom: 12px; font-weight: bold; }
+.modal-body { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 18px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.modal-btn { background: transparent; border: 1px solid var(--border-dim); color: var(--text-secondary); padding: 8px 16px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.82rem; cursor: pointer; transition: all 150ms; font-weight: bold; }
+.modal-btn:hover { border-color: var(--text-primary); color: var(--text-primary); }
+.modal-btn.primary { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
+.modal-btn.danger { background: var(--accent-red); color: #fff; border-color: var(--accent-red); }
+
+.share-btn { background: transparent; border: 1px solid var(--border-dim); color: var(--text-muted); padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.7rem; cursor: pointer; transition: all 150ms; }
+.share-btn:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); box-shadow: 0 0 8px rgba(57,208,216,0.3); }
+
+.help-overlay { position: fixed; inset: 0; background: rgba(10,14,20,.92); backdrop-filter: blur(4px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.help-overlay.open { display: flex; }
+
+.toast { position: fixed; bottom: 90px; right: 24px; background: var(--bg-panel); border: 1px solid var(--border-primary); color: var(--text-primary); padding: 8px 16px; border-radius: 4px; font-size: .8rem; box-shadow: var(--glow); z-index: 10001; opacity: 0; transform: translateY(10px); transition: all 300ms ease; pointer-events: none; max-width: 320px; }
 </style>
 </head>
 <body>
@@ -204,7 +244,7 @@ body.mobile-mode .game-window .dpad { display: grid; }
   <button class="dock-btn" data-open="system" data-label="Inicio">🖥</button>
   <button class="dock-btn" data-open="shell" data-label="Consola">❯</button>
   <button class="dock-btn" data-open="music" data-label="Música">🎵</button>
-  <button class="dock-btn dock-toggle" id="modeToggle" data-label="Móvil/PC">📱</button>
+  <button class="dock-btn" id="modeToggle" data-label="Móvil/PC">📱</button>
   <button class="dock-btn" id="liteToggle" data-label="Modo Lite">🔋</button>
   <div class="dock-sep"></div>
   <span id="windowCounter">0/4</span>
@@ -220,63 +260,80 @@ body.mobile-mode .game-window .dpad { display: grid; }
       <button class="dock-menu-item" data-open="drum"><span class="mi-icon">🥁</span><span>Drum Machine</span></button>
       <button class="dock-menu-item" data-open="morse"><span class="mi-icon">📡</span><span>Morse</span></button>
       <button class="dock-menu-item" data-open="generator"><span class="mi-icon">🔐</span><span>Generador Pass</span></button>
+      <button class="dock-menu-item" data-open="calculator"><span class="mi-icon">🧮</span><span>Calculadora</span></button>
       <div class="dock-menu-divider"></div>
       <button class="dock-menu-item" data-open="snake"><span class="mi-icon">🐍</span><span>Snake</span></button>
       <button class="dock-menu-item" data-open="tetris"><span class="mi-icon">🧱</span><span>Tetris</span></button>
       <button class="dock-menu-item" data-open="2048"><span class="mi-icon">🔢</span><span>2048</span></button>
       <button class="dock-menu-item" data-open="hack"><span class="mi-icon">💻</span><span>Hackeo</span></button>
       <div class="dock-menu-divider"></div>
+      <button class="dock-menu-item" data-open="leaderboard"><span class="mi-icon">🏆</span><span>Leaderboard</span></button>
+      <button class="dock-menu-item" data-open="achievements"><span class="mi-icon">🏅</span><span>Logros</span></button>
+      <button class="dock-menu-item" data-open="settings"><span class="mi-icon">⚙️</span><span>Ajustes</span></button>
+      <div class="dock-menu-divider"></div>
+      <button class="dock-menu-item" id="kioskMenuItem"><span class="mi-icon">🎮</span><span>Modo Kiosko</span></button>
       <button class="dock-menu-item" id="helpMenuItem"><span class="mi-icon">❔</span><span>Ayuda</span></button>
     </div>
   </div>
 </div>
 
-<div class="help-overlay" id="helpOverlay" style="position:fixed;inset:0;background:rgba(10,14,20,.92);backdrop-filter:blur(4px);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;">
+<div class="help-overlay" id="helpOverlay">
   <div style="background:var(--bg-panel);border:1px solid var(--border-primary);border-radius:6px;padding:20px;max-width:600px;width:100%;box-shadow:0 0 40px var(--border-glow);">
-    <h2 style="color:var(--accent-yellow);margin-bottom:15px;">❯ COMANDOS DE TECLADO (Hyprland Style)</h2>
-    <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;font-size:0.9rem;">
+    <h2 style="color:var(--accent-yellow);margin-bottom:15px;">❯ ATAJOS DE TECLADO</h2>
+    <div style="display:grid;grid-template-columns:130px 1fr;gap:10px;font-size:0.9rem;">
       <span style="color:var(--accent-cyan);font-weight:bold;">Alt + Q</span><span>Cerrar ventana enfocada</span>
       <span style="color:var(--accent-cyan);font-weight:bold;">Alt + 1..4</span><span>Enfocar ventana (1 a 4)</span>
       <span style="color:var(--accent-cyan);font-weight:bold;">Alt + K</span><span>Abrir Shell</span>
       <span style="color:var(--accent-cyan);font-weight:bold;">Alt + M</span><span>Móvil / PC</span>
-      <span style="color:var(--accent-cyan);font-weight:bold;">Tab (Shell)</span><span>Auto-completar comandos</span>
-      <span style="color:var(--accent-cyan);font-weight:bold;">Flechas</span><span>Mover en juegos enfocados</span>
+      <span style="color:var(--accent-cyan);font-weight:bold;">Alt + Shift + K</span><span>Modo Kiosko</span>
+      <span style="color:var(--accent-cyan);font-weight:bold;">Tab (Shell)</span><span>Auto-completar</span>
+      <span style="color:var(--accent-cyan);font-weight:bold;">↑ / ↓ (Shell)</span><span>Historial</span>
+      <span style="color:var(--accent-cyan);font-weight:bold;">Ctrl + L</span><span>Limpiar Shell</span>
+      <span style="color:var(--accent-cyan);font-weight:bold;">ESC × 3</span><span>Salir del Kiosko</span>
     </div>
-    <button onclick="closeHelp()" style="margin-top:20px;background:var(--text-primary);color:var(--bg-primary);border:none;padding:8px 15px;border-radius:4px;cursor:pointer;font-weight:bold;">Cerrar</button>
+    <button onclick="closeHelp()" style="margin-top:20px;background:var(--text-primary);color:var(--bg-primary);border:none;padding:8px 15px;border-radius:4px;cursor:pointer;font-weight:bold;font-family:var(--font-mono);">Cerrar</button>
   </div>
 </div>
 
-<div class="toast" id="toast" style="position:fixed;bottom:90px;right:24px;background:var(--bg-panel);border:1px solid var(--border-primary);color:var(--text-primary);padding:8px 16px;border-radius:4px;font-size:.8rem;box-shadow:var(--glow);z-index:10001;opacity:0;transform:translateY(10px);transition:all 300ms ease;pointer-events:none;"></div>
+<div class="toast" id="toast"></div>
+
+<div id="kioskBar">
+  <button class="kiosk-game" data-open="snake" title="Snake">🐍</button>
+  <button class="kiosk-game" data-open="tetris" title="Tetris">🧱</button>
+  <button class="kiosk-game" data-open="2048" title="2048">🔢</button>
+  <button class="kiosk-game" data-open="hack" title="Hackeo">💻</button>
+  <button class="kiosk-game" data-open="piano" title="Piano">🎹</button>
+  <span style="width:1px; height:28px; background:var(--border-dim); margin:0 4px;"></span>
+  <button id="kioskExit" title="Salir">⏻ SALIR</button>
+</div>
 
 <div id="bootScreen">
   <pre class="boot-logo">
- __  __ _____  ______          _ 
+ __  __ _____  ______          _
 |  \/  |  ___|/ __ \ \        / /
-| |\/| | |__ | |  | \ \  /\  / / 
-| |  | |  __|| |  | |\ \/  \/ /  
-| |  | | |___| |__| | \  /\  /   
-|_|  |_|_____|\____/   \/  \/    
+| |\/| | |__ | |  | \ \  /\  / /
+| |  | |  __|| |  | |\ \/  \/ /
+| |  | | |___| |__| | \  /\  /
+|_|  |_|_____|\____/   \/  \/
   </pre>
   <div id="bootLines" style="font-size:.8rem;color:var(--text-secondary);max-width:600px;width:100%;"></div>
 </div>
 
 <script>
-// =====================================================================
-// UTILIDADES DE COLOR (fix crítico para canvas)
-// =====================================================================
+/* =====================================================================
+   UTILS
+   ===================================================================== */
 function cssVar(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#00ff9c';
 }
-
-const State = {
-  audioCtx: null, soundEnabled: true, zIndex: 10, windows: {},
-  drum: { grid: Array.from({ length: 4 }, () => Array(16).fill(false)), playing: false, currentStep: 0, bpm: 120, timer: null },
-  focusedWindowId: null
-};
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 const MAX_WINDOWS = 4;
 const TILE_GAP = 10;
 const DOCK_RESERVED = 90;
+const NOTIF_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0a0e14"/><text x="50%" y="60%" text-anchor="middle" font-family="monospace" font-size="34" font-weight="bold" fill="#00ff9c">❯_</text></svg>');
 
 const PALETTES = {
   '#00ff9c': { name: 'Green',  secondary: '#7ee787' },
@@ -288,6 +345,20 @@ const PALETTES = {
   '#ff5555': { name: 'Red',    secondary: '#fca5a5' },
 };
 
+const State = {
+  audioCtx: null,
+  soundEnabled: true,
+  zIndex: 10,
+  windows: {},
+  focusedWindowId: null,
+  shellCmdCount: 0,
+  appsOpened: new Set(),
+  drum: { grid: Array.from({ length: 4 }, () => Array(16).fill(false)), playing: false, currentStep: 0, bpm: 120, timer: null }
+};
+
+/* =====================================================================
+   AUDIO
+   ===================================================================== */
 function getAudioCtx() {
   if (!State.audioCtx) State.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (State.audioCtx.state === 'suspended') State.audioCtx.resume();
@@ -298,8 +369,10 @@ function playKeySound() {
   try {
     const ctx = getAudioCtx(); const osc = ctx.createOscillator(); const gain = ctx.createGain();
     osc.type = 'square'; osc.frequency.value = 800 + Math.random() * 400;
-    gain.gain.setValueAtTime(0.015, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
-    osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.05);
+    gain.gain.setValueAtTime(0.015, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.05);
   } catch (e) {}
 }
 function playBeep(freq = 880, duration = 0.1, type = 'sine', vol = 0.05) {
@@ -307,8 +380,10 @@ function playBeep(freq = 880, duration = 0.1, type = 'sine', vol = 0.05) {
   try {
     const ctx = getAudioCtx(); const osc = ctx.createOscillator(); const gain = ctx.createGain();
     osc.type = type; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(vol, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-    osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + duration);
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + duration);
   } catch (e) {}
 }
 function playNote(freq) {
@@ -316,31 +391,45 @@ function playNote(freq) {
   try {
     const ctx = getAudioCtx(); const osc = ctx.createOscillator(); const gain = ctx.createGain();
     osc.type = 'triangle'; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.1, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
-    osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.4);
-  } catch(e) {}
+    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.4);
+  } catch (e) {}
 }
 
-// =====================================================================
-// MATRIX (con fix de colores)
-// =====================================================================
+/* =====================================================================
+   MATRIX
+   ===================================================================== */
 function initMatrix() {
-  const canvas = document.getElementById('matrix'); const ctx = canvas.getContext('2d');
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
   let width, height, columns, drops;
-  const chars = 'アイウエオカキクケコ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'; const fontSize = 14;
-  function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; columns = Math.floor(width / fontSize); drops = Array(columns).fill(1); }
-  resize(); window.addEventListener('resize', resize);
+  const chars = 'アイウエオカキクケコ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const fontSize = 14;
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    columns = Math.floor(width / fontSize);
+    drops = Array(columns).fill(1);
+  }
+  resize();
+  window.addEventListener('resize', resize);
   function draw() {
-    ctx.fillStyle = 'rgba(10,14,20,0.08)'; ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = 'rgba(10,14,20,0.08)';
+    ctx.fillRect(0, 0, width, height);
     ctx.font = fontSize + 'px monospace';
-    const primaryColor = cssVar('--text-primary');  // ← FIX
+    const primaryColor = cssVar('--text-primary');
     for (let i = 0; i < drops.length; i++) {
       const char = chars[Math.floor(Math.random() * chars.length)];
-      const x = i * fontSize; const y = drops[i] * fontSize; const r = Math.random();
-      if (r > 0.98) { ctx.fillStyle = '#ffffff'; ctx.shadowBlur = 10; ctx.shadowColor = primaryColor; }
+      const x = i * fontSize;
+      const y = drops[i] * fontSize;
+      const r = Math.random();
+      if (r > 0.98) { ctx.fillStyle = '#fff'; ctx.shadowBlur = 10; ctx.shadowColor = primaryColor; }
       else if (r > 0.9) { ctx.fillStyle = primaryColor; ctx.shadowBlur = 4; ctx.shadowColor = primaryColor; }
       else { ctx.fillStyle = primaryColor; ctx.globalAlpha = 0.75; ctx.shadowBlur = 0; }
-      ctx.fillText(char, x, y); ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+      ctx.fillText(char, x, y);
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
       if (y > height && Math.random() > 0.975) drops[i] = 0;
       drops[i]++;
     }
@@ -348,6 +437,9 @@ function initMatrix() {
   setInterval(draw, 50);
 }
 
+/* =====================================================================
+   THEME
+   ===================================================================== */
 function applyTheme(color) {
   const theme = PALETTES[color] || PALETTES['#00ff9c'];
   const root = document.documentElement;
@@ -356,10 +448,13 @@ function applyTheme(color) {
   root.style.setProperty('--text-secondary', theme.secondary);
   const r = parseInt(color.slice(1,3), 16), g = parseInt(color.slice(3,5), 16), b = parseInt(color.slice(5,7), 16);
   root.style.setProperty('--border-glow', `rgba(${r},${g},${b},0.3)`);
-  document.body.classList.remove('glitch-anim'); void document.body.offsetWidth; document.body.classList.add('glitch-anim');
+  document.body.classList.remove('glitch-anim');
+  void document.body.offsetWidth;
+  document.body.classList.add('glitch-anim');
   document.querySelectorAll('.swatch').forEach(sw => sw.classList.toggle('active', sw.dataset.color === color));
   localStorage.setItem('tui-theme', color);
   playBeep(800, 0.05);
+  Achievements.check('theme_changed');
 }
 
 function toggleLiteMode() {
@@ -371,43 +466,663 @@ function toggleLiteMode() {
 }
 
 let toastTimer;
-function toast(msg, isError = false) {
-  const el = document.getElementById('toast'); clearTimeout(toastTimer);
-  el.textContent = msg; el.style.borderColor = isError ? 'var(--accent-red)' : 'var(--border-primary)';
+function toast(msg, isError = false, onClick = null) {
+  const el = document.getElementById('toast');
+  clearTimeout(toastTimer);
+  el.textContent = msg;
+  el.style.borderColor = isError ? 'var(--accent-red)' : 'var(--border-primary)';
   el.style.color = isError ? 'var(--accent-red)' : 'var(--text-primary)';
-  el.style.opacity = 1; el.style.transform = 'translateY(0)';
-  toastTimer = setTimeout(() => { el.style.opacity = 0; el.style.transform = 'translateY(10px)'; }, 2400);
+  el.style.opacity = 1;
+  el.style.transform = 'translateY(0)';
+  if (onClick) {
+    el.style.pointerEvents = 'auto';
+    el.style.cursor = 'pointer';
+    el.onclick = () => { onClick(); el.onclick = null; el.style.pointerEvents = 'none'; };
+  } else {
+    el.style.pointerEvents = 'none';
+    el.onclick = null;
+  }
+  toastTimer = setTimeout(() => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(10px)';
+    el.onclick = null;
+    el.style.pointerEvents = 'none';
+  }, 2400);
 }
 
+/* =====================================================================
+   MODAL
+   ===================================================================== */
+const Modal = {
+  show({ title, body, buttons }) {
+    return new Promise((resolve) => {
+      const backdrop = document.createElement('div');
+      backdrop.className = 'modal-backdrop';
+      backdrop.innerHTML = `
+        <div class="modal-content">
+          <div class="modal-title">${title}</div>
+          <div class="modal-body">${body}</div>
+          <div class="modal-actions">
+            ${buttons.map((b, i) => `<button class="modal-btn ${b.class || ''}" data-idx="${i}">${b.label}</button>`).join('')}
+          </div>
+        </div>`;
+      document.body.appendChild(backdrop);
+      backdrop.querySelectorAll('.modal-btn').forEach(btn => {
+        btn.onclick = () => {
+          backdrop.remove();
+          resolve(buttons[+btn.dataset.idx].value);
+        };
+      });
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) { backdrop.remove(); resolve(null); }
+      });
+    });
+  }
+};
+
+/* =====================================================================
+   LEADERBOARD
+   ===================================================================== */
+const Leaderboard = {
+  KEY: 'tui-leaderboard-v1',
+  data: {},
+  load() { try { this.data = JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch { this.data = {}; } },
+  save() { localStorage.setItem(this.KEY, JSON.stringify(this.data)); },
+  submit(game, score, meta = {}) {
+    if (!this.data[game]) this.data[game] = [];
+    const entry = { score, date: Date.now(), ...meta };
+    this.data[game].push(entry);
+    this.data[game].sort((a, b) => b.score - a.score);
+    this.data[game] = this.data[game].slice(0, 10);
+    this.save();
+    const rank = this.data[game].findIndex(e => e === entry);
+    if (rank >= 0 && rank < 3) {
+      const icons = ['🥇', '🥈', '🥉'];
+      toast(`${icons[rank]} ¡Top ${rank+1} en ${game}! ${score} pts · 📤 Compartir`, false, () => {
+        Share.record(game, score, { ...meta, rank });
+      });
+      Notifications.record(game, score, rank);
+    }
+    if (rank >= 0) Achievements.check('score_' + game, score, meta);
+    return rank;
+  },
+  top(game, n = 5) { return (this.data[game] || []).slice(0, n); },
+  best(game) { const l = this.data[game]; return l && l.length ? l[0].score : 0; }
+};
+Leaderboard.load();
+
+/* =====================================================================
+   ACHIEVEMENTS
+   ===================================================================== */
+const Achievements = {
+  KEY: 'tui-achievements-v1',
+  unlocked: {},
+  DEFS: [
+    { id: 'snake_first',  icon: '🐍', title: 'Primer bocado',    desc: 'Come tu primera manzana en Snake',       check: (g, v) => g === 'score_snake' && v >= 5 },
+    { id: 'snake_50',     icon: '🐍', title: 'Serpiente crecida', desc: 'Consigue 50 puntos en Snake',            check: (g, v) => g === 'score_snake' && v >= 50 },
+    { id: 'snake_200',    icon: '🐲', title: 'Dragón',            desc: 'Consigue 200 puntos en Snake',           check: (g, v) => g === 'score_snake' && v >= 200 },
+    { id: 'snake_insane', icon: '🔥', title: 'Modo INSANO',       desc: '100 puntos en modo Insano',              check: (g, v, m) => g === 'score_snake' && m?.difficulty === 'insane' && v >= 100 },
+    { id: 'tetris_first', icon: '🧱', title: 'Tetrominó',         desc: 'Alinea tu primera línea en Tetris',      check: (g, v, m) => g === 'score_tetris' && m?.lines >= 1 },
+    { id: 'tetris_tetris',icon: '🎯', title: '¡TETRIS!',          desc: 'Limpia 4 líneas de una vez',             check: (g, v, m) => g === 'score_tetris' && m?.lastClear === 4 },
+    { id: 'tetris_1000',  icon: '💎', title: 'Tetris Master',     desc: '1000 puntos en Tetris',                  check: (g, v) => g === 'score_tetris' && v >= 1000 },
+    { id: 'g2048_256',    icon: '🔢', title: '256',               desc: 'Alcanza la ficha 256',                   check: (g, v, m) => g === 'score_2048' && m?.maxTile >= 256 },
+    { id: 'g2048_1024',   icon: '🌟', title: '1024',              desc: 'Alcanza la ficha 1024',                  check: (g, v, m) => g === 'score_2048' && m?.maxTile >= 1024 },
+    { id: 'g2048_2048',   icon: '🏆', title: '2048',              desc: '¡Alcanza la ficha 2048!',                check: (g, v, m) => g === 'score_2048' && m?.maxTile >= 2048 },
+    { id: 'hack_win',     icon: '🔓', title: 'Intruso',           desc: 'Adivina la contraseña',                  check: (g) => g === 'hack_win' },
+    { id: 'shell_10',     icon: '💻', title: 'Power User',        desc: '10 comandos en la shell',                check: (g, v) => g === 'shell_commands' && v >= 10 },
+    { id: 'shell_50',     icon: '⌨️', title: 'Hacker',            desc: '50 comandos en la shell',                check: (g, v) => g === 'shell_commands' && v >= 50 },
+    { id: 'all_apps',     icon: '🎮', title: 'Explorador',        desc: 'Abre al menos 8 apps distintas',         check: (g) => g === 'apps_opened' },
+    { id: 'theme_change', icon: '🎨', title: 'Diseñador',         desc: 'Cambia el tema',                          check: (g) => g === 'theme_changed' },
+    { id: 'music_maker',  icon: '🎵', title: 'Beatmaker',         desc: 'Reproduce la Drum Machine',              check: (g) => g === 'drum_played' }
+  ],
+  load() { try { this.unlocked = JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch { this.unlocked = {}; } },
+  save() { localStorage.setItem(this.KEY, JSON.stringify(this.unlocked)); },
+  check(trigger, value, meta = {}) {
+    this.DEFS.forEach(a => {
+      if (this.unlocked[a.id]) return;
+      try { if (a.check(trigger, value, meta)) this.unlock(a); } catch {}
+    });
+  },
+  unlock(a) {
+    this.unlocked[a.id] = Date.now();
+    this.save();
+    playBeep(1400, 0.08);
+    setTimeout(() => playBeep(1800, 0.1), 100);
+    toast(`🏅 Logro: ${a.title}`);
+    Notifications.achievement(a);
+    if (State.windows['achievements']) {
+      const w = State.windows['achievements'];
+      const body = w.querySelector('.achievements-body');
+      if (body) body.innerHTML = this.renderPanel();
+    }
+  },
+  renderPanel() {
+    return this.DEFS.map(a => {
+      const on = !!this.unlocked[a.id];
+      return `<div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid ${on ? 'var(--border-primary)' : 'var(--border-dim)'};border-radius:4px;margin-bottom:6px;opacity:${on ? 1 : 0.5};background:${on ? 'var(--bg-secondary)' : 'transparent'};">
+        <div style="font-size:1.6rem;filter:${on ? 'none' : 'grayscale(1)'};">${on ? a.icon : '🔒'}</div>
+        <div style="flex:1;">
+          <div style="font-weight:bold;color:${on ? 'var(--text-primary)' : 'var(--text-muted)'};font-size:0.85rem;">${a.title}</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">${a.desc}</div>
+        </div>
+        ${on ? `<div style="font-size:0.7rem;color:var(--accent-yellow);">✓</div>` : ''}
+      </div>`;
+    }).join('');
+  },
+  count() { return Object.keys(this.unlocked).length; }
+};
+Achievements.load();
+
+/* =====================================================================
+   NOTIFICATIONS (Web Notifications API)
+   ===================================================================== */
+const Notifications = {
+  permission: 'default',
+  enabled: false,
+
+  init() {
+    this.permission = ('Notification' in window) ? Notification.permission : 'unsupported';
+    const saved = localStorage.getItem('tui-notif') === 'true';
+    this.enabled = saved && this.permission === 'granted';
+    // Si el usuario cambió el permiso en el navegador, respetar
+    if (this.permission !== 'granted') this.enabled = false;
+  },
+
+  isSupported() { return 'Notification' in window; },
+  isGranted() { return this.permission === 'granted'; },
+
+  async request() {
+    if (!this.isSupported()) {
+      toast('⚠ Tu navegador no soporta notificaciones', true);
+      return false;
+    }
+    try {
+      const result = await Notification.requestPermission();
+      this.permission = result;
+      if (result === 'granted') {
+        this.enabled = true;
+        localStorage.setItem('tui-notif', 'true');
+        toast('🔔 Notificaciones activadas');
+        playBeep(1000, 0.08);
+        setTimeout(() => playBeep(1400, 0.1), 100);
+        this.notify('🔔 Notificaciones activadas', 'Recibirás avisos cuando estés en otra pestaña', { force: true });
+        return true;
+      } else if (result === 'denied') {
+        toast('🔕 Permiso de notificaciones denegado', true);
+        return false;
+      }
+      return false;
+    } catch (e) {
+      toast('⚠ Error: ' + e.message, true);
+      return false;
+    }
+  },
+
+  disable() {
+    this.enabled = false;
+    localStorage.setItem('tui-notif', 'false');
+    toast('🔕 Notificaciones desactivadas');
+  },
+
+  toggle() {
+    if (this.enabled) { this.disable(); return false; }
+    if (this.isGranted()) {
+      this.enabled = true;
+      localStorage.setItem('tui-notif', 'true');
+      toast('🔔 Notificaciones activadas');
+      return true;
+    }
+    this.request();
+    return false;
+  },
+
+  notify(title, body, options = {}) {
+    if (!this.enabled || !this.isGranted()) return false;
+    // Solo notificar si la pestaña NO está visible (evita redundancia con toast)
+    if (document.visibilityState === 'visible' && !options.force) return false;
+    try {
+      const n = new Notification(title, {
+        body,
+        icon: NOTIF_ICON,
+        badge: NOTIF_ICON,
+        tag: options.tag || 'quantum-tui',
+        requireInteraction: false,
+        ...options
+      });
+      n.onclick = () => { window.focus(); n.close(); };
+      n.onerror = () => {};
+      return true;
+    } catch (e) {
+      return false;
+    }
+  },
+
+  achievement(a) {
+    this.notify(`🏅 Logro: ${a.title}`, a.desc, { tag: 'ach-' + a.id });
+  },
+
+  record(game, score, rank) {
+    const medals = ['🥇', '🥈', '🥉'];
+    const gameNames = { snake: 'Snake', tetris: 'Tetris', '2048': '2048', hack: 'Hackeo' };
+    this.notify(
+      `${medals[rank]} Nuevo top ${rank + 1} en ${gameNames[game] || game}`,
+      `Puntuación: ${score} pts`,
+      { tag: 'record-' + game }
+    );
+  },
+
+  test() {
+    if (!this.enabled) {
+      toast('Activa las notificaciones primero', true);
+      return;
+    }
+    this.notify('🔔 Prueba de notificación', 'Las notificaciones funcionan correctamente', { force: true });
+    // También forzamos la oculta para ver el efecto
+    if (document.visibilityState === 'visible') {
+      toast('🔔 Notificación enviada (aparecerá si cambias de pestaña)');
+    }
+  }
+};
+Notifications.init();
+
+/* Si la pestaña se vuelve oculta, permitir notificaciones */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') Notifications.enabled = (localStorage.getItem('tui-notif') === 'true' && Notifications.permission === 'granted');
+});
+
+/* =====================================================================
+   SHARE
+   ===================================================================== */
+const Share = {
+  isAvailable() { return !!(navigator.share && window.isSecureContext); },
+
+  async record(game, score, meta = {}) {
+    const gameNames = { snake: 'Snake', tetris: 'Tetris', '2048': '2048', hack: 'Hackeo' };
+    const name = gameNames[game] || game;
+    const medals = ['🥇', '🥈', '🥉'];
+    let text = `🏆 ¡Nuevo récord en ${name}!\n\n🎯 ${score} puntos`;
+    if (meta.rank !== undefined && meta.rank < 3) text += `\n${medals[meta.rank]} Posición #${meta.rank + 1}`;
+    if (meta.difficulty) text += `\n💪 Dificultad: ${meta.difficulty.toUpperCase()}`;
+    if (meta.lines) text += `\n📏 ${meta.lines} líneas · Nivel ${meta.level || 1}`;
+    if (meta.maxTile) text += `\n🔢 Ficha máxima: ${meta.maxTile}`;
+    text += `\n\n🎮 Quantum-TUI`;
+    return this._doShare({ title: 'Quantum-TUI récord', text, url: location.href });
+  },
+
+  async progress() {
+    const total = Achievements.DEFS.length;
+    const unlocked = Achievements.count();
+    const lines = [
+      `🎮 Quantum-TUI — Mi progreso`, ``,
+      `🏅 Logros: ${unlocked}/${total} (${Math.round(unlocked / total * 100)}%)`,
+      ...Object.entries(Leaderboard.data).map(([g, l]) => l.length ? `🏆 ${g}: ${l[0].score} pts` : null).filter(Boolean)
+    ];
+    return this._doShare({ title: 'Quantum-TUI progreso', text: lines.join('\n') });
+  },
+
+  async leaderboard(game) {
+    const top = Leaderboard.top(game, 3);
+    if (!top.length) return toast('Sin puntuaciones', true);
+    const medals = ['🥇', '🥈', '🥉'];
+    const text = `🏆 Top 3 — ${game.toUpperCase()}\n\n` + top.map((e, i) => `${medals[i]} ${e.score} pts`).join('\n') + `\n\n🎮 Quantum-TUI`;
+    return this._doShare({ title: 'Quantum-TUI ranking', text, url: location.href });
+  },
+
+  async _doShare(data) {
+    if (this.isAvailable()) {
+      try { await navigator.share(data); return true; }
+      catch (e) { if (e.name === 'AbortError') return false; }
+    }
+    try {
+      const full = `${data.text}\n${data.url || ''}`.trim();
+      await navigator.clipboard.writeText(full);
+      toast('📋 Copiado al portapapeles');
+      playBeep(900, 0.05);
+      return true;
+    } catch {
+      try { window.prompt('Copia tu récord:', data.text); return true; }
+      catch { toast('⚠ No se pudo compartir', true); return false; }
+    }
+  }
+};
+
+/* =====================================================================
+   BACKUP
+   ===================================================================== */
+const Backup = {
+  KEYS: ['tui-leaderboard-v1', 'tui-achievements-v1', 'tui-theme', 'tui-lite', 'shell-history', 'tui-notif'],
+  APP_VERSION: '8.1',
+
+  async export() {
+    const data = { app: 'Quantum-TUI', version: this.APP_VERSION, exportedAt: new Date().toISOString(), data: {} };
+    this.KEYS.forEach(k => {
+      const raw = localStorage.getItem(k);
+      if (raw === null) return;
+      try { data.data[k] = JSON.parse(raw); } catch { data.data[k] = raw; }
+    });
+    const json = JSON.stringify(data, null, 2);
+    const size = new Blob([json]).size;
+    const sizeStr = size > 1024 ? (size / 1024).toFixed(1) + ' KB' : size + ' B';
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `quantum-tui-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(`💾 Backup descargado (${sizeStr})`);
+    playBeep(1000, 0.08);
+  },
+
+  async handleFile(input) {
+    const file = input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) return toast('⚠ Archivo demasiado grande (max 5MB)', true);
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      if (!parsed.app || parsed.app !== 'Quantum-TUI' || !parsed.data) throw new Error('No es un backup de Quantum-TUI');
+      this._showPreview(parsed, file.name);
+    } catch (e) {
+      toast('⚠ ' + e.message, true);
+      playBeep(220, 0.2, 'square');
+    }
+  },
+
+  _showPreview(backup, filename) {
+    const preview = document.getElementById('importPreview');
+    const content = document.getElementById('importPreviewContent');
+    if (!preview || !content) return toast('⚠ Abre Ajustes para importar', true);
+    const lb = backup.data['tui-leaderboard-v1'] || {};
+    const ach = backup.data['tui-achievements-v1'] || {};
+    const lbGames = Object.keys(lb).filter(g => lb[g]?.length);
+    const lbCount = lbGames.reduce((a, g) => a + lb[g].length, 0);
+    content.innerHTML = `
+      <div style="margin-bottom:8px;"><span style="color:var(--text-muted);">Archivo:</span> <span style="color:var(--accent-cyan);">${escapeHtml(filename)}</span></div>
+      <div style="margin-bottom:4px;"><span style="color:var(--text-muted);">Exportado:</span> ${new Date(backup.exportedAt).toLocaleString('es-ES')}</div>
+      <div style="margin-bottom:4px;"><span style="color:var(--text-muted);">Versión:</span> ${backup.version || '?'}</div>
+      <div style="margin-bottom:4px;"><span style="color:var(--text-muted);">Puntuaciones:</span> ${lbCount} en ${lbGames.length} juegos</div>
+      <div style="margin-bottom:4px;"><span style="color:var(--text-muted);">Logros:</span> ${Object.keys(ach).length}</div>`;
+    preview.style.display = 'block';
+    this._pending = backup;
+  },
+
+  cancelImport() {
+    this._pending = null;
+    const p = document.getElementById('importPreview');
+    if (p) p.style.display = 'none';
+  },
+
+  async doImport(mode) {
+    if (!this._pending) return;
+    const backup = this._pending;
+    this._pending = null;
+    document.getElementById('importPreview').style.display = 'none';
+
+    if (mode === 'replace') {
+      const ok = await Modal.show({
+        title: '⚠️ Reemplazar todos los datos',
+        body: 'Se borrarán leaderboard, logros y configuración actuales. No se puede deshacer.',
+        buttons: [
+          { label: 'Cancelar', value: false },
+          { label: 'Sí, reemplazar', value: true, class: 'danger' }
+        ]
+      });
+      if (!ok) return;
+      this.KEYS.forEach(k => localStorage.removeItem(k));
+      Object.entries(backup.data).forEach(([k, v]) => {
+        try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch {}
+      });
+    } else {
+      this._mergeLB(backup.data['tui-leaderboard-v1'] || {});
+      this._mergeAch(backup.data['tui-achievements-v1'] || {});
+      const hist = backup.data['shell-history'];
+      if (Array.isArray(hist)) {
+        const cur = JSON.parse(localStorage.getItem('shell-history') || '[]');
+        const merged = [...new Set([...cur, ...hist])].slice(-100);
+        localStorage.setItem('shell-history', JSON.stringify(merged));
+      }
+    }
+
+    toast('✅ Importación completada');
+    playBeep(1200, 0.1);
+    setTimeout(() => playBeep(1600, 0.12), 100);
+    setTimeout(() => location.reload(), 900);
+  },
+
+  _mergeLB(imported) {
+    const cur = JSON.parse(localStorage.getItem('tui-leaderboard-v1') || '{}');
+    Object.entries(imported).forEach(([game, list]) => {
+      if (!Array.isArray(list)) return;
+      if (!cur[game]) cur[game] = [];
+      const key = e => `${e.score}|${e.date}`;
+      const seen = new Set(cur[game].map(key));
+      list.forEach(e => { if (!seen.has(key(e))) { cur[game].push(e); seen.add(key(e)); } });
+      cur[game].sort((a, b) => b.score - a.score);
+      cur[game] = cur[game].slice(0, 10);
+    });
+    localStorage.setItem('tui-leaderboard-v1', JSON.stringify(cur));
+  },
+
+  _mergeAch(imported) {
+    const cur = JSON.parse(localStorage.getItem('tui-achievements-v1') || '{}');
+    Object.entries(imported).forEach(([id, date]) => {
+      if (!cur[id] || date < cur[id]) cur[id] = date;
+    });
+    localStorage.setItem('tui-achievements-v1', JSON.stringify(cur));
+  },
+
+  async confirmReset() {
+    const ok = await Modal.show({
+      title: '🗑️ Borrar TODOS los datos',
+      body: 'Se eliminarán: leaderboard, logros, tema, historial, preferencias. La página se recargará.',
+      buttons: [
+        { label: 'Cancelar', value: false },
+        { label: 'Borrar todo', value: true, class: 'danger' }
+      ]
+    });
+    if (!ok) return;
+    this.KEYS.forEach(k => localStorage.removeItem(k));
+    toast('🗑️ Datos borrados · recargando...');
+    setTimeout(() => location.reload(), 700);
+  }
+};
+
+/* =====================================================================
+   KIOSK
+   ===================================================================== */
+const Kiosk = {
+  active: false,
+  escCount: 0,
+  escTimer: null,
+
+  enter() {
+    if (this.active) return;
+    this.active = true;
+    document.body.classList.add('kiosk-mode');
+    document.body.classList.remove('mobile-mode');
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    const allowed = ['snake', 'tetris', '2048', 'hack', 'piano'];
+    Object.keys(State.windows).forEach(id => { if (!allowed.includes(id)) closeWindow(id); });
+    toast('🎮 Modo Kiosko · ESC×3 o ⏻ SALIR para volver');
+    playBeep(900, 0.08);
+    setTimeout(() => playBeep(1200, 0.1), 120);
+  },
+
+  exit() {
+    if (!this.active) return;
+    this.active = false;
+    document.body.classList.remove('kiosk-mode');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    toast('🔓 Modo Kiosko desactivado');
+    playBeep(600, 0.06);
+  },
+
+  toggle() { this.active ? this.exit() : this.enter(); },
+
+  handleEsc() {
+    if (!this.active) return false;
+    this.escCount++;
+    clearTimeout(this.escTimer);
+    this.escTimer = setTimeout(() => { this.escCount = 0; }, 1500);
+    if (this.escCount >= 3) { this.exit(); this.escCount = 0; }
+    else {
+      toast(`Pulsa ESC ${3 - this.escCount} ${3 - this.escCount === 1 ? 'vez' : 'veces'} más para salir`);
+      playBeep(400, 0.05);
+    }
+    return true;
+  }
+};
+
+/* =====================================================================
+   CALC (parser seguro, sin eval)
+   ===================================================================== */
+const Calc = (() => {
+  const FUNCS = { sqrt: Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan, log: Math.log10, ln: Math.log, exp: Math.exp, floor: Math.floor, ceil: Math.ceil, round: Math.round };
+  const CONSTS = { pi: Math.PI, e: Math.E };
+
+  function tokenize(src) {
+    const tokens = [];
+    let i = 0;
+    while (i < src.length) {
+      const c = src[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[0-9.]/.test(c)) {
+        let num = '';
+        while (i < src.length && /[0-9.]/.test(src[i])) num += src[i++];
+        if ((num.match(/\./g) || []).length > 1) throw new Error('Número inválido');
+        tokens.push({ type: 'num', value: parseFloat(num) });
+        continue;
+      }
+      if (/[a-zA-Z]/.test(c)) {
+        let id = '';
+        while (i < src.length && /[a-zA-Z0-9_]/.test(src[i])) id += src[i++];
+        tokens.push({ type: 'id', value: id.toLowerCase() });
+        continue;
+      }
+      if ('+-*/%^(),'.includes(c)) { tokens.push({ type: c }); i++; continue; }
+      throw new Error(`Carácter inválido: "${c}"`);
+    }
+    return tokens;
+  }
+
+  function parse(tokens) {
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const eat = (t) => { if (tokens[pos] && tokens[pos].type === t) { pos++; return true; } return false; };
+    const expect = (t) => { if (!eat(t)) throw new Error(`Se esperaba "${t}"`); };
+
+    function expr() {
+      let v = term();
+      while (peek() && (peek().type === '+' || peek().type === '-')) {
+        const op = tokens[pos++].type;
+        const r = term();
+        v = op === '+' ? v + r : v - r;
+      }
+      return v;
+    }
+    function term() {
+      let v = unary();
+      while (peek() && ['*','/','%'].includes(peek().type)) {
+        const op = tokens[pos++].type;
+        const r = unary();
+        if (op === '*') v *= r;
+        else if (op === '/') { if (r === 0) throw new Error('División por cero'); v /= r; }
+        else v %= r;
+      }
+      return v;
+    }
+    function unary() {
+      if (eat('-')) return -unary();
+      if (eat('+')) return unary();
+      return power();
+    }
+    function power() {
+      const base = atom();
+      if (eat('^')) return Math.pow(base, unary());
+      return base;
+    }
+    function atom() {
+      const t = peek();
+      if (!t) throw new Error('Expresión incompleta');
+      if (t.type === 'num') { pos++; return t.value; }
+      if (t.type === 'id') {
+        pos++;
+        if (CONSTS[t.value] !== undefined) return CONSTS[t.value];
+        if (FUNCS[t.value]) { expect('('); const arg = expr(); expect(')'); return FUNCS[t.value](arg); }
+        throw new Error(`Identificador desconocido: ${t.value}`);
+      }
+      if (t.type === '(') { pos++; const v = expr(); expect(')'); return v; }
+      throw new Error(`Token inesperado: ${t.type}`);
+    }
+
+    const result = expr();
+    if (pos < tokens.length) throw new Error(`Token inesperado: ${tokens[pos].type}`);
+    return result;
+  }
+
+  return {
+    eval(src) {
+      if (!src || !src.trim()) throw new Error('Expresión vacía');
+      const tokens = tokenize(src);
+      if (!tokens.length) throw new Error('Expresión vacía');
+      const result = parse(tokens);
+      if (!isFinite(result)) throw new Error('Resultado no finito');
+      return result;
+    }
+  };
+})();
+
+/* =====================================================================
+   WINDOW MANAGEMENT
+   ===================================================================== */
 function getTileRects(count) {
   const w = window.innerWidth, h = window.innerHeight - DOCK_RESERVED, g = TILE_GAP;
   if (count === 1) return [{ left: g, top: g, width: w - g * 2, height: h - g * 2 }];
   if (count === 2) { const half = (w - g * 3) / 2; return [{ left: g, top: g, width: half, height: h - g * 2 }, { left: g * 2 + half, top: g, width: half, height: h - g * 2 }]; }
   if (count === 3) {
     const masterW = (w - g * 3) * 0.6, stackW = w - g * 3 - masterW, stackH = (h - g * 3) / 2;
-    return [{ left: g, top: g, width: masterW, height: h - g * 2 }, { left: g * 2 + masterW, top: g, width: stackW, height: stackH }, { left: g * 2 + masterW, top: g * 2 + stackH, width: stackW, height: stackH }];
+    return [
+      { left: g, top: g, width: masterW, height: h - g * 2 },
+      { left: g * 2 + masterW, top: g, width: stackW, height: stackH },
+      { left: g * 2 + masterW, top: g * 2 + stackH, width: stackW, height: stackH }
+    ];
   }
   const halfW = (w - g * 3) / 2, halfH = (h - g * 3) / 2;
-  return [{ left: g, top: g, width: halfW, height: halfH }, { left: g * 2 + halfW, top: g, width: halfW, height: halfH }, { left: g, top: g * 2 + halfH, width: halfW, height: halfH }, { left: g * 2 + halfW, top: g * 2 + halfH, width: halfW, height: halfH }];
+  return [
+    { left: g, top: g, width: halfW, height: halfH },
+    { left: g * 2 + halfW, top: g, width: halfW, height: halfH },
+    { left: g, top: g * 2 + halfH, width: halfW, height: halfH },
+    { left: g * 2 + halfW, top: g * 2 + halfH, width: halfW, height: halfH }
+  ];
 }
 
 function retileWindows() {
   if (document.body.classList.contains('mobile-mode')) return;
-  const ids = Object.keys(State.windows).filter(id => !State.windows[id].classList.contains('minimized') && !State.windows[id].classList.contains('maximized'));
+  const ids = Object.keys(State.windows).filter(id =>
+    !State.windows[id].classList.contains('minimized') &&
+    !State.windows[id].classList.contains('maximized'));
   const rects = getTileRects(ids.length);
   ids.forEach((id, i) => {
     const win = State.windows[id]; const r = rects[i]; if (!r) return;
-    win.classList.add('snapping');
-    win.style.left = r.left + 'px'; win.style.top = r.top + 'px'; win.style.width = r.width + 'px'; win.style.height = r.height + 'px';
-    setTimeout(() => win.classList.remove('snapping'), 260);
+    win.style.left = r.left + 'px'; win.style.top = r.top + 'px';
+    win.style.width = r.width + 'px'; win.style.height = r.height + 'px';
   });
 }
 window.addEventListener('resize', () => { clearTimeout(window._tileTimer); window._tileTimer = setTimeout(retileWindows, 150); });
 
 function updateDockState() {
-  document.querySelectorAll('[data-open]').forEach(btn => btn.classList.toggle('active', !!State.windows[btn.dataset.open]));
+  document.querySelectorAll('[data-open]').forEach(btn => {
+    if (btn.closest('#kioskBar')) return;
+    btn.classList.toggle('active', !!State.windows[btn.dataset.open]);
+  });
   const count = Object.keys(State.windows).filter(id => !State.windows[id].classList.contains('minimized')).length;
-  const c = document.getElementById('windowCounter'); c.textContent = `${count}/${MAX_WINDOWS}`; c.style.color = count >= MAX_WINDOWS ? 'var(--accent-red)' : 'var(--text-muted)';
+  const c = document.getElementById('windowCounter');
+  c.textContent = `${count}/${MAX_WINDOWS}`;
+  c.style.color = count >= MAX_WINDOWS ? 'var(--accent-red)' : 'var(--text-muted)';
 }
 
 function bringToFront(id) {
@@ -416,7 +1131,10 @@ function bringToFront(id) {
     State.windows[id].style.zIndex = ++State.zIndex;
     State.windows[id].classList.add('focused');
     State.focusedWindowId = id;
-    if (State.windows[id].classList.contains('minimized')) { State.windows[id].classList.remove('minimized'); retileWindows(); }
+    if (State.windows[id].classList.contains('minimized')) {
+      State.windows[id].classList.remove('minimized');
+      retileWindows();
+    }
   }
   updateDockState();
 }
@@ -424,27 +1142,35 @@ function bringToFront(id) {
 function closeWindow(id) {
   if (!State.windows[id]) return;
   if (State.windows[id]._cleanup) State.windows[id]._cleanup();
-  State.windows[id].remove(); delete State.windows[id]; updateDockState(); playBeep(440, 0.05); retileWindows();
-  const remaining = Object.keys(State.windows);
-  if (remaining.length > 0) bringToFront(remaining[remaining.length - 1]);
+  State.windows[id].remove();
+  delete State.windows[id];
+  updateDockState();
+  playBeep(440, 0.05);
+  retileWindows();
+  const rem = Object.keys(State.windows);
+  if (rem.length > 0) bringToFront(rem[rem.length - 1]);
 }
 
-// FIX: listeners globales con reference para poder eliminarlos
 function createWindow({ id, title, body = '', footer = '', className = '' }) {
   if (State.windows[id]) { bringToFront(id); return State.windows[id]; }
   const visibleCount = Object.values(State.windows).filter(w => !w.classList.contains('minimized')).length;
-  if (visibleCount >= MAX_WINDOWS) { toast(`⚠ Máximo ${MAX_WINDOWS} ventanas`, true); playBeep(220, 0.15, 'square'); return null; }
+  if (visibleCount >= MAX_WINDOWS) {
+    toast(`⚠ Máximo ${MAX_WINDOWS} ventanas`, true);
+    playBeep(220, 0.15, 'square');
+    return null;
+  }
 
   const win = document.createElement('div');
-  win.className = 'window ' + className; win.id = 'win-' + id; win.style.zIndex = ++State.zIndex;
+  win.className = 'window ' + className;
+  win.id = 'win-' + id;
+  win.style.zIndex = ++State.zIndex;
   win.innerHTML = `
     <div class="window-header">
       <div class="window-dots"><span data-act="close"></span><span data-act="minimize"></span><span data-act="maximize"></span></div>
       <div class="window-title">${title}</div>
     </div>
     <div class="window-body">${body}</div>
-    ${footer}
-    <div class="resize-handle"></div>`;
+    ${footer}`;
   document.getElementById('desktop').appendChild(win);
   State.windows[id] = win;
 
@@ -459,55 +1185,50 @@ function createWindow({ id, title, body = '', footer = '', className = '' }) {
   const onUp = () => { isDragging = false; win.classList.remove('dragging'); };
 
   win.querySelector('.window-header').addEventListener('mousedown', (e) => {
-    if (e.target.closest('.window-dots') || document.body.classList.contains('mobile-mode')) return;
-    isDragging = true; startX = e.clientX; startY = e.clientY; startLeft = win.offsetLeft; startTop = win.offsetTop;
-    win.classList.add('dragging'); win.classList.remove('maximized'); bringToFront(id); e.preventDefault();
+    if (e.target.closest('.window-dots') || document.body.classList.contains('mobile-mode') || Kiosk.active) return;
+    isDragging = true; startX = e.clientX; startY = e.clientY;
+    startLeft = win.offsetLeft; startTop = win.offsetTop;
+    win.classList.add('dragging');
+    win.classList.remove('maximized');
+    bringToFront(id);
+    e.preventDefault();
   });
   document.addEventListener('mousemove', onMove);
   document.addEventListener('mouseup', onUp);
 
   win.querySelectorAll('.window-dots span').forEach(dot => {
     dot.addEventListener('click', (e) => {
-      e.stopPropagation(); const act = dot.dataset.act;
+      e.stopPropagation();
+      const act = dot.dataset.act;
       if (act === 'close') closeWindow(id);
       else if (act === 'minimize') { win.classList.toggle('minimized'); retileWindows(); updateDockState(); }
-      else if (act === 'maximize') {
-        win.classList.toggle('maximized');
-        retileWindows(); // FIX: re-tilear al maximizar/restaurar
-        updateDockState();
-      }
+      else if (act === 'maximize') { win.classList.toggle('maximized'); retileWindows(); updateDockState(); }
     });
   });
 
-  // FIX: limpiar listeners de drag al cerrar
-  const baseCleanup = win._cleanup;
   win._cleanup = () => {
     document.removeEventListener('mousemove', onMove);
     document.removeEventListener('mouseup', onUp);
-    if (baseCleanup) baseCleanup();
   };
 
   requestAnimationFrame(() => retileWindows());
   updateDockState();
   bringToFront(id);
+
+  State.appsOpened.add(id);
+  if (State.appsOpened.size >= 8) Achievements.check('apps_opened');
+
   return win;
 }
 
-// =====================================================================
-// BUILDERS
-// =====================================================================
+/* =====================================================================
+   BUILDERS — todas las apps
+   ===================================================================== */
 const BUILDERS = {
   system: () => {
     const body = `
-      <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">SYSTEM INFO v2.4</h2>
-      <pre style="color:var(--accent-magenta);margin:15px 0;font-size:0.7rem;">
- __  __ _____  ______          _ 
-|  \\/  |  ___|/ __ \\ \\        / /
-| |\\/| | |__ | |  | \\ \\  /\\  / / 
-| |  | |  __|| |  | |\\ \\/  \\/ /  
-| |  | | |___| |__| | \\  /\\  /   
-|_|  |_|_____|\\____/   \\/  \\/    </pre>
-      <div style="background:var(--bg-secondary);padding:15px;border-left:3px solid var(--border-primary);border-radius:4px;">
+      <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">SYSTEM INFO v8.1</h2>
+      <div style="background:var(--bg-secondary);padding:15px;border-left:3px solid var(--border-primary);border-radius:4px;margin-top:15px;">
         <div style="display:grid;grid-template-columns:80px 1fr;gap:5px;font-size:0.8rem;">
           <span style="color:var(--accent-cyan);">OS:</span><span>Arch Linux x86_64</span>
           <span style="color:var(--accent-cyan);">Shell:</span><span>zsh 5.9</span>
@@ -517,15 +1238,19 @@ const BUILDERS = {
       </div>
       <div style="margin-top:15px;border:1px solid var(--accent-yellow);padding:10px;text-align:center;color:var(--accent-yellow);font-weight:bold;font-size:0.8rem;">OPEN FOR COLLABORATIONS</div>
       <div style="margin-top:15px;font-size:0.8rem;"><span style="color:var(--accent-cyan);">Palette:</span></div>
-      <div style="display:flex;gap:6px;margin-top:5px;" id="paletteSwatches"></div>
+      <div style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;" id="paletteSwatches"></div>
     `;
     const win = createWindow({ id: 'system', title: 'root@quantum-box: ~/system', body });
     if (win) {
       const cont = win.querySelector('#paletteSwatches');
       Object.keys(PALETTES).forEach(color => {
-        const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = color; sw.dataset.color = color;
+        const sw = document.createElement('span');
+        sw.className = 'swatch';
+        sw.style.background = color;
+        sw.dataset.color = color;
         if (color === (localStorage.getItem('tui-theme') || '#00ff9c')) sw.classList.add('active');
-        sw.onclick = () => applyTheme(color); cont.appendChild(sw);
+        sw.onclick = () => applyTheme(color);
+        cont.appendChild(sw);
       });
     }
     return win;
@@ -536,8 +1261,7 @@ const BUILDERS = {
     body: `
       <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">CAT BIO.TXT</h2>
       <p style="margin:15px 0;font-size:0.85rem;line-height:1.6;">Passionate systems & web engineer with 7+ years of experience building high-throughput edge systems.</p>
-      <div style="border-left:2px solid var(--accent-magenta);padding-left:10px;font-style:italic;color:var(--accent-magenta);margin:15px 0;">"Code is like humor. When you have to explain it, it's bad."</div>
-    `
+      <div style="border-left:2px solid var(--accent-magenta);padding-left:10px;font-style:italic;color:var(--accent-magenta);margin:15px 0;">"Code is like humor. When you have to explain it, it's bad."</div>`
   }),
 
   skills: () => createWindow({
@@ -566,21 +1290,55 @@ const BUILDERS = {
           <div style="color:var(--accent-cyan); font-weight:bold;">📜 kernel-ai-cli.py</div>
           <div style="font-size:0.75rem; color:var(--text-muted);">Co-piloto de terminal con LLM local.</div>
         </div>
-      </div>
-    `;
-    return createWindow({ id: 'files', title: '📁 File Manager - /projects', body });
+      </div>`;
+    return createWindow({ id: 'files', title: '📁 File Manager', body });
   },
 
-  generator: () => {
-    const body = `
+  generator: () => createWindow({
+    id: 'generator', title: 'PassGen.app',
+    body: `
       <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">🔐 GENERADOR SEGURO</h2>
       <div style="margin-top:15px;">
         <input type="text" id="passResult" class="app-input" readonly value="Haz clic en Generar" style="text-align:center; font-weight:bold; color:var(--accent-magenta);">
         <button class="app-btn" onclick="genPassword(16)">Generar Contraseña (16 chars)</button>
         <button class="app-btn" style="background:transparent; border:1px solid var(--border-primary); color:var(--text-primary);" onclick="copyPassword()">Copiar al Portapapeles</button>
+      </div>`
+  }),
+
+  calculator: () => {
+    const body = `
+      <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">🧮 CALCULADORA</h2>
+      <input type="text" id="calcInput" class="app-input" placeholder="Ej: 2^3 + sqrt(16)*pi" style="font-size:1rem;margin-top:12px;">
+      <div id="calcResult" style="background:var(--bg-secondary);border:1px solid var(--border-dim);padding:12px;border-radius:4px;text-align:center;color:var(--accent-yellow);font-weight:bold;font-size:1.4rem;margin-bottom:10px;">= ?</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        ${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','(',')','^','%','sqrt','pi','e','C'].map(k => `
+          <button class="calc-btn" data-key="${k}" style="background:var(--bg-secondary);border:1px solid var(--border-dim);color:var(--text-primary);padding:10px;border-radius:4px;cursor:pointer;font-family:var(--font-mono);font-weight:bold;">${k}</button>
+        `).join('')}
       </div>
-    `;
-    return createWindow({ id: 'generator', title: 'PassGen.app', body });
+      <div style="font-size:0.7rem;color:var(--text-muted);margin-top:10px;text-align:center;">+ - * / % ^ ( ) · sqrt sin cos tan log ln abs pi e</div>`;
+    const win = createWindow({ id: 'calculator', title: 'calc.app', body });
+    if (!win) return win;
+    const inp = win.querySelector('#calcInput');
+    const res = win.querySelector('#calcResult');
+    function update() {
+      if (!inp.value.trim()) { res.textContent = '= ?'; res.style.color = 'var(--accent-yellow)'; return; }
+      try { const v = Calc.eval(inp.value); res.textContent = '= ' + v; res.style.color = 'var(--accent-yellow)'; }
+      catch (e) { res.textContent = '⚠ ' + e.message; res.style.color = 'var(--accent-red)'; }
+    }
+    inp.addEventListener('input', update);
+    win.querySelectorAll('.calc-btn').forEach(b => {
+      b.onclick = () => {
+        const k = b.dataset.key;
+        if (k === 'C') inp.value = '';
+        else if (k === '=') { update(); playBeep(900, 0.06); return; }
+        else if (k === 'sqrt') inp.value += 'sqrt(';
+        else inp.value += k;
+        update();
+        playBeep(700, 0.03);
+      };
+    });
+    inp.focus();
+    return win;
   },
 
   morse: () => {
@@ -590,9 +1348,7 @@ const BUILDERS = {
         <input type="text" id="morseInput" class="app-input" placeholder="Escribe texto aquí...">
         <button class="app-btn" onclick="playMorse()">▶ Reproducir Sonido</button>
         <textarea id="morseResult" class="app-input" readonly style="height:80px; resize:none; color:var(--accent-cyan); font-size:1.1rem; text-align:center;"></textarea>
-        <div style="font-size:0.75rem; text-align:center; color:var(--text-muted);">A .- | B -... | C -.-. | D -.. | E .</div>
-      </div>
-    `;
+      </div>`;
     const win = createWindow({ id: 'morse', title: 'MorseComms', body });
     if (win) {
       win.querySelector('#morseInput').addEventListener('input', (e) => {
@@ -605,257 +1361,262 @@ const BUILDERS = {
   },
 
   shell: () => {
-  const footer = `
-    <div style="display:flex;padding:10px;background:var(--bg-secondary);border-top:1px solid var(--border-dim);gap:8px;align-items:center;">
+    const footer = `<div style="display:flex;padding:10px;background:var(--bg-secondary);border-top:1px solid var(--border-dim);gap:8px;align-items:center;">
       <span style="color:var(--accent-cyan);white-space:nowrap;">guest@quantum-box:~$</span>
       <input id="shellInput" style="flex:1;background:transparent;border:none;outline:none;color:var(--text-primary);font-family:var(--font-mono);" autocomplete="off" spellcheck="false">
     </div>`;
-  const body = `
-    <div id="shellOutput" style="font-size:0.85rem;height:100%;overflow-y:auto;padding-bottom:4px;">
-      <div style="color:var(--text-primary);margin-bottom:4px;">Shell v8.0 — escribe <span style="color:var(--accent-yellow);">help</span> para ver comandos</div>
+    const body = `<div id="shellOutput" style="font-size:0.85rem;height:100%;overflow-y:auto;padding-bottom:4px;">
+      <div style="color:var(--text-primary);margin-bottom:4px;">Shell v8.1 — escribe <span style="color:var(--accent-yellow);">help</span> para ver comandos</div>
       <div style="color:var(--text-muted);font-size:0.75rem;margin-bottom:10px;">(↑/↓ historial · Tab autocompletar · Ctrl+L limpiar)</div>
     </div>`;
-  const win = createWindow({ id: 'shell', title: 'shell — guest@quantum-box', body, footer });
-  if (!win) return win;
+    const win = createWindow({ id: 'shell', title: 'shell — guest@quantum-box', body, footer });
+    if (!win) return win;
 
-  const input = win.querySelector('#shellInput');
-  const output = win.querySelector('#shellOutput');
-  setTimeout(() => input.focus(), 100);
+    const input = win.querySelector('#shellInput');
+    const output = win.querySelector('#shellOutput');
+    setTimeout(() => input.focus(), 100);
 
-  // ---------- Historial ----------
-  let history = JSON.parse(localStorage.getItem('shell-history') || '[]');
-  let histIdx = history.length;
-  let draft = '';
+    let history = JSON.parse(localStorage.getItem('shell-history') || '[]');
+    let histIdx = history.length;
+    let draft = '';
 
-  // ---------- Comandos ----------
-  const COMMANDS = {
-    help: {
-      desc: 'Muestra esta ayuda',
-      run: () => {
+    const print = (html) => {
+      output.innerHTML += `<div style="margin:2px 0;">${html}</div>`;
+      output.scrollTop = output.scrollHeight;
+    };
+
+    const COMMANDS = {
+      help: { desc: 'Muestra esta ayuda', run: () => {
         const rows = Object.entries(COMMANDS).map(([name, c]) =>
           `<div style="display:grid;grid-template-columns:130px 1fr;gap:8px;padding:2px 0;">
-             <span style="color:var(--accent-cyan);font-weight:bold;">${name}</span>
-             <span style="color:var(--text-secondary);">${c.desc}</span>
-           </div>`).join('');
-        print(`<div style="color:var(--accent-yellow);margin-bottom:6px;">COMANDOS DISPONIBLES:</div>${rows}`);
-      }
-    },
-    clear: { desc: 'Limpia la terminal', run: () => { output.innerHTML = ''; } },
-    whoami: { desc: 'Muestra el usuario actual', run: () => print('guest') },
-    pwd: { desc: 'Directorio actual', run: () => print('/home/guest') },
-    ls: {
-      desc: 'Lista los archivos',
-      run: () => print(`
+            <span style="color:var(--accent-cyan);font-weight:bold;">${name}</span>
+            <span style="color:var(--text-secondary);">${c.desc}</span></div>`).join('');
+        print(`<div style="color:var(--accent-yellow);margin-bottom:6px;">COMANDOS:</div>${rows}`);
+      }},
+      clear: { desc: 'Limpia la terminal', run: () => { output.innerHTML = ''; } },
+      whoami: { desc: 'Usuario actual', run: () => print('guest') },
+      pwd: { desc: 'Directorio actual', run: () => print('/home/guest') },
+      ls: { desc: 'Lista archivos', run: () => print(`
         <div style="color:var(--accent-cyan);">📁 projects/</div>
         <div style="color:var(--accent-cyan);">📁 .config/</div>
         <div style="color:var(--text-primary);">📄 README.md</div>
         <div style="color:var(--text-primary);">📄 bio.txt</div>
-        <div style="color:var(--text-primary);">📄 resume.pdf</div>
-      `)
-    },
-    cat: {
-      desc: 'Lee un archivo (ej: cat README.md)',
-      run: (args) => {
+        <div style="color:var(--text-primary);">📄 resume.pdf</div>`) },
+      cat: { desc: 'Lee un archivo', run: (args) => {
         const f = (args[0] || '').toLowerCase();
         const files = {
-          'readme.md': `<span style="color:var(--accent-magenta);"># Ben's Quantum Box</span><br>Portafolio TUI personal. Construido con JS vanilla, Web Audio API y mucho café.`,
-          'bio.txt': 'Ingeniero de sistemas y web. 7+ años construyendo cosas raras. Abierto a colaboraciones.',
-          'resume.pdf': '<span style="color:var(--accent-red);">[binario] No legible en terminal. Abre /about en el escritorio.</span>'
+          'readme.md': `<span style="color:var(--accent-magenta);"># Ben's Quantum Box</span><br>Portafolio TUI personal.`,
+          'bio.txt': 'Ingeniero de sistemas y web. 7+ años construyendo cosas raras.',
+          'resume.pdf': '<span style="color:var(--accent-red);">[binario] Abre /about en el escritorio.</span>'
         };
         if (files[f]) print(files[f]);
         else if (!f) print('<span style="color:var(--accent-red);">Uso: cat [archivo]</span>');
-        else print(`<span style="color:var(--accent-red);">cat: ${f}: No such file or directory</span>`);
-      }
-    },
-    echo: { desc: 'Imprime texto', run: (args) => print(args.join(' ')) },
-    date: { desc: 'Fecha y hora actual', run: () => print(new Date().toLocaleString('es-ES')) },
-    uptime: { desc: 'Tiempo desde que arrancó', run: () => {
-      const ms = performance.now();
-      const s = Math.floor(ms / 1000);
-      const m = Math.floor(s / 60), h = Math.floor(m / 60);
-      print(`${String(h).padStart(2,'0')}:${String(m%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`);
-    }},
-    theme: {
-      desc: 'Cambia el tema (theme green|cyan|pink|yellow|orange|red|lime)',
-      run: (args) => {
+        else print(`<span style="color:var(--accent-red);">cat: ${escapeHtml(f)}: No such file</span>`);
+      }},
+      echo: { desc: 'Imprime texto', run: (args) => print(escapeHtml(args.join(' '))) },
+      date: { desc: 'Fecha y hora', run: () => print(new Date().toLocaleString('es-ES')) },
+      uptime: { desc: 'Tiempo desde inicio', run: () => {
+        const ms = performance.now();
+        const s = Math.floor(ms / 1000);
+        const m = Math.floor(s / 60), h = Math.floor(m / 60);
+        print(`${String(h).padStart(2,'0')}:${String(m%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`);
+      }},
+      theme: { desc: 'Cambia tema (theme green|cyan|...)', run: (args) => {
         const map = { green:'#00ff9c', lime:'#7ee787', cyan:'#39d0d8', pink:'#ff79c6', yellow:'#ffd580', orange:'#ffb86c', red:'#ff5555' };
         const c = map[args[0]];
         if (c) { applyTheme(c); print(`Tema cambiado a ${args[0]}`); }
         else print('<span style="color:var(--accent-red);">Temas: ' + Object.keys(map).join(' | ') + '</span>');
-      }
-    },
-    open: {
-      desc: 'Abre una app (open snake|piano|drum|tetris|2048|morse|generator|about|skills|collabs|files|hack)',
-      run: (args) => {
+      }},
+      open: { desc: 'Abre app (open snake|piano|...)', run: (args) => {
         const app = args[0];
         if (app && BUILDERS[app]) {
           if (State.windows[app]) bringToFront(app);
           else BUILDERS[app]();
           print(`Abriendo <span style="color:var(--accent-cyan);">${app}</span>...`);
-        } else {
-          print(`<span style="color:var(--accent-red);">App no encontrada. Prueba: open snake</span>`);
-        }
-      }
-    },
-    close: {
-      desc: 'Cierra una ventana abierta (close snake)',
-      run: (args) => {
+        } else print(`<span style="color:var(--accent-red);">App no encontrada. Prueba: open snake</span>`);
+      }},
+      close: { desc: 'Cierra ventana (close snake)', run: (args) => {
         const app = args[0];
         if (app && State.windows[app]) { closeWindow(app); print(`Cerrada: ${app}`); }
-        else print(`<span style="color:var(--accent-red);">No está abierta: ${app || '(especifica app)'}</span>`);
-      }
-    },
-    windows: {
-      desc: 'Lista las ventanas abiertas',
-      run: () => {
+        else print(`<span style="color:var(--accent-red);">No está abierta: ${app || '(app)'}</span>`);
+      }},
+      windows: { desc: 'Lista ventanas abiertas', run: () => {
         const ids = Object.keys(State.windows);
         if (!ids.length) return print('<span style="color:var(--text-muted);">No hay ventanas abiertas.</span>');
         print(ids.map((id, i) => `<div>${i+1}. <span style="color:var(--accent-cyan);">${id}</span></div>`).join(''));
-      }
-    },
-    sound: {
-      desc: 'Activa/desactiva sonido (sound on|off)',
-      run: (args) => {
-        if (args[0] === 'off') { State.soundEnabled = false; print('🔇 Sonido desactivado'); }
-        else if (args[0] === 'on') { State.soundEnabled = true; playBeep(800, 0.05); print('🔊 Sonido activado'); }
-        else print(`Estado actual: ${State.soundEnabled ? 'ON' : 'OFF'}`);
-      }
-    },
-    calc: {
-      desc: 'Calculadora (calc 2+2*3)',
-      run: (args) => {
+      }},
+      sound: { desc: 'Activa/desactiva sonido', run: (args) => {
+        if (args[0] === 'off') { State.soundEnabled = false; print('🔇 Sonido OFF'); }
+        else if (args[0] === 'on') { State.soundEnabled = true; playBeep(800, 0.05); print('🔊 Sonido ON'); }
+        else print(`Estado: ${State.soundEnabled ? 'ON' : 'OFF'}`);
+      }},
+      calc: { desc: 'Calculadora (calc 2^3+sqrt(16))', run: (args) => {
         const expr = args.join(' ');
-        if (!expr) return print('<span style="color:var(--accent-red);">Uso: calc [expresión]</span>');
-        try {
-          if (!/^[\d+\-*/().\s%]+$/.test(expr)) throw new Error('Caracteres no permitidos');
-          const result = Function('"use strict";return (' + expr + ')')();
-          print(`<span style="color:var(--accent-cyan);">${expr}</span> = <span style="color:var(--accent-yellow);font-weight:bold;">${result}</span>`);
-        } catch (e) { print(`<span style="color:var(--accent-red);">Error: ${e.message}</span>`); }
-      }
-    },
-    coin: { desc: 'Lanza una moneda', run: () => print(Math.random() < 0.5 ? '🪙 Cara' : '🪙 Cruz') },
-    dice: {
-      desc: 'Lanza un dado (dice o dice 20)',
-      run: (args) => {
-        const sides = parseInt(args[0]) || 6;
-        print(`🎲 d${sides} → <span style="color:var(--accent-yellow);font-weight:bold;">${Math.floor(Math.random()*sides)+1}</span>`);
-      }
-    },
-    password: {
-      desc: 'Genera contraseña (password o password 24)',
-      run: (args) => {
+        if (!expr) return print('<span style="color:var(--accent-red);">Uso: calc [expr]</span>');
+        try { const r = Calc.eval(expr); print(`<span style="color:var(--accent-cyan);">${escapeHtml(expr)}</span> = <span style="color:var(--accent-yellow);font-weight:bold;">${r}</span>`); }
+        catch (e) { print(`<span style="color:var(--accent-red);">Error: ${escapeHtml(e.message)}</span>`); }
+      }},
+      coin: { desc: 'Lanza una moneda', run: () => print(Math.random() < 0.5 ? '🪙 Cara' : '🪙 Cruz') },
+      dice: { desc: 'Lanza dado (dice o dice 20)', run: (args) => {
+        const s = parseInt(args[0]) || 6;
+        print(`🎲 d${s} → <span style="color:var(--accent-yellow);font-weight:bold;">${Math.floor(Math.random()*s)+1}</span>`);
+      }},
+      password: { desc: 'Genera contraseña (password 24)', run: (args) => {
         const len = parseInt(args[0]) || 16;
         const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
         let p = '';
         for (let i = 0; i < len; i++) p += chars.charAt(Math.floor(Math.random() * chars.length));
-        print(`<span style="color:var(--accent-magenta);font-family:monospace;word-break:break-all;">${p}</span>`);
-      }
-    },
-    matrix: {
-      desc: 'Activa/desactiva el fondo Matrix',
-      run: () => {
+        print(`<span style="color:var(--accent-magenta);word-break:break-all;">${p}</span>`);
+      }},
+      matrix: { desc: 'Toggle fondo Matrix', run: () => {
         document.body.classList.toggle('lite-mode');
         print('Matrix ' + (document.body.classList.contains('lite-mode') ? 'desactivado' : 'activado'));
-      }
-    },
-    motd: {
-      desc: 'Mensaje del día',
-      run: () => print(`
+      }},
+      motd: { desc: 'Mensaje del día', run: () => print(`
         <div style="color:var(--accent-yellow);">┌────────────────────────────────────────┐</div>
         <div style="color:var(--accent-yellow);">│  "Talk is cheap. Show me the code."   │</div>
-        <div style="color:var(--accent-yellow);">│                        — Linus T.      │</div>
-        <div style="color:var(--accent-yellow);">└────────────────────────────────────────┘</div>
-      `)
-    },
-    history: {
-      desc: 'Muestra el historial de comandos',
-      run: () => {
+        <div style="color:var(--accent-yellow);">│                        — Linus T.     │</div>
+        <div style="color:var(--accent-yellow);">└────────────────────────────────────────┘</div>`) },
+      history: { desc: 'Historial de comandos', run: () => {
         if (!history.length) return print('<span style="color:var(--text-muted);">(vacío)</span>');
         print(history.slice(-20).map((h, i) => `<div>${String(i+1).padStart(3,' ')}  ${escapeHtml(h)}</div>`).join(''));
+      }},
+      'history-clear': { desc: 'Borra historial', run: () => { history = []; localStorage.removeItem('shell-history'); print('Historial borrado'); } },
+      neofetch: { desc: 'Info del sistema (neofetch)', run: () => {
+        const ua = navigator.userAgent;
+        const browser = ua.includes('Firefox') ? 'Firefox' : ua.includes('Edg/') ? 'Edge' : ua.includes('Chrome') ? 'Chrome' : ua.includes('Safari') ? 'Safari' : '?';
+        const os = ua.includes('Win') ? 'Windows' : ua.includes('Mac') ? 'macOS' : ua.includes('Linux') ? 'Linux' : ua.includes('Android') ? 'Android' : ua.includes('iOS') ? 'iOS' : '?';
+        const cores = navigator.hardwareConcurrency || '?';
+        const mem = navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '?';
+        const res = `${screen.width}x${screen.height}`;
+        const upS = Math.floor(performance.now() / 1000);
+        const upM = Math.floor(upS / 60), upH = Math.floor(upM / 60);
+        const uptime = `${String(upH).padStart(2,'0')}h ${String(upM%60).padStart(2,'0')}m ${String(upS%60).padStart(2,'0')}s`;
+        const wins = Object.keys(State.windows).length;
+        const theme = localStorage.getItem('tui-theme') || '#00ff9c';
+        const notif = Notifications.enabled ? 'ON' : 'OFF';
+        const logo = `<pre style="margin:0;font-size:0.65rem;line-height:1.05;color:var(--text-primary);">       __     __
+      /\\ \\   / /\\
+     /  \\ \\_/ /  \\
+    / /\\ \\___/ /\\ \\
+   / /  \\_____/  \\ \\
+   \\ \\  /_____\\  / /
+    \\ \\/  ___  \\/ /
+     \\  /\\   /\\  /
+      \\/  \\_/  \\/</pre>`;
+        print(`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;">
+          ${logo}
+          <div style="font-size:0.78rem;line-height:1.6;">
+            <div><span style="color:var(--accent-cyan);font-weight:bold;">guest</span><span style="color:var(--text-muted);">@</span><span style="color:var(--accent-cyan);font-weight:bold;">quantum-box</span></div>
+            <div style="color:var(--text-muted);">─────────────────────</div>
+            <div><span style="color:var(--accent-yellow);">OS:</span> ${os}</div>
+            <div><span style="color:var(--accent-yellow);">Browser:</span> ${browser}</div>
+            <div><span style="color:var(--accent-yellow);">Kernel:</span> Quantum-TUI 8.1</div>
+            <div><span style="color:var(--accent-yellow);">Resolution:</span> ${res}</div>
+            <div><span style="color:var(--accent-yellow);">CPU:</span> ${cores} cores</div>
+            <div><span style="color:var(--accent-yellow);">Memory:</span> ${mem}</div>
+            <div><span style="color:var(--accent-yellow);">Uptime:</span> ${uptime}</div>
+            <div><span style="color:var(--accent-yellow);">Theme:</span> <span style="color:${theme};">${theme}</span></div>
+            <div><span style="color:var(--accent-yellow);">Windows:</span> ${wins} · <span style="color:var(--accent-yellow);">Logros:</span> ${Achievements.count()}/${Achievements.DEFS.length}</div>
+            <div><span style="color:var(--accent-yellow);">Notif:</span> ${notif}</div>
+          </div></div>`);
+      }},
+      top: { desc: 'Top de un juego (top snake)', run: (args) => {
+        const game = args[0];
+        if (!game) return print(`<span style="color:var(--accent-red);">Uso: top [snake|tetris|2048|hack]</span>`);
+        const list = Leaderboard.top(game, 10);
+        if (!list.length) return print(`<span style="color:var(--text-muted);">Sin puntuaciones en ${game}.</span>`);
+        print(`<div style="color:var(--accent-yellow);font-weight:bold;margin-bottom:6px;">TOP 10 ${game.toUpperCase()}</div>` +
+          list.map((e, i) => `<div>${String(i+1).padStart(2,' ')}. <span style="color:var(--accent-yellow);">${e.score}</span> pts <span style="color:var(--text-muted);">— ${new Date(e.date).toLocaleDateString('es-ES')}${e.difficulty ? ' · ' + e.difficulty : ''}</span></div>`).join(''));
+      }},
+      achievements: { desc: 'Ver logros', run: () => {
+        print(`<div style="color:var(--accent-yellow);font-weight:bold;margin-bottom:6px;">🏅 LOGROS (${Achievements.count()}/${Achievements.DEFS.length})</div>`);
+        Achievements.DEFS.forEach(a => {
+          const on = !!Achievements.unlocked[a.id];
+          print(`<div style="opacity:${on ? 1 : 0.4};padding:2px 0;">${on ? a.icon : '🔒'} <span style="color:${on ? 'var(--text-primary)' : 'var(--text-muted)'};">${a.title}</span> <span style="color:var(--text-muted);font-size:0.72rem;">— ${a.desc}</span></div>`);
+        });
+      }},
+      backup: { desc: 'Abre ajustes (backup/import)', run: () => { BUILDERS.settings(); print('Abriendo ajustes...'); } },
+      export: { desc: 'Descarga backup', run: () => { Backup.export(); print('💾 Generando backup...'); } },
+      reset: { desc: 'Borra todos los datos', run: () => { Backup.confirmReset(); } },
+      kiosk: { desc: 'Modo kiosko (kiosk on|off)', run: (args) => {
+        const cmd = (args[0] || '').toLowerCase();
+        if (cmd === 'on') Kiosk.enter();
+        else if (cmd === 'off') Kiosk.exit();
+        else Kiosk.toggle();
+      }},
+      share: { desc: 'Comparte progreso', run: (args) => {
+        if (args[0] && ['snake','tetris','2048','hack'].includes(args[0])) {
+          const top = Leaderboard.top(args[0], 1);
+          if (!top.length) return print(`<span style="color:var(--accent-red);">Sin puntuaciones en ${args[0]}</span>`);
+          Share.record(args[0], top[0].score, top[0]);
+          print(`Compartiendo récord de ${args[0]}...`);
+        } else { Share.progress(); print('Compartiendo progreso...'); }
+      }},
+      notify: { desc: 'Notificaciones (notify on|off|test)', run: (args) => {
+        const cmd = (args[0] || '').toLowerCase();
+        if (cmd === 'on') Notifications.request();
+        else if (cmd === 'off') Notifications.disable();
+        else if (cmd === 'test') Notifications.test();
+        else print(`Notificaciones: ${Notifications.enabled ? 'ON' : 'OFF'} (permiso: ${Notifications.permission})`);
+      }},
+      reboot: { desc: 'Reinicia la página', run: () => { print('Reiniciando...'); setTimeout(() => location.reload(), 400); } },
+      exit: { desc: 'Cierra la terminal', run: () => closeWindow('shell') }
+    };
+
+    function runCommand(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+      history.push(trimmed);
+      if (history.length > 100) history.shift();
+      localStorage.setItem('shell-history', JSON.stringify(history));
+      histIdx = history.length;
+      draft = '';
+      output.innerHTML += `<div style="margin-top:6px;"><span style="color:var(--accent-cyan);">$</span> ${escapeHtml(trimmed)}</div>`;
+      const parts = trimmed.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g) || [];
+      const cmd = parts[0].toLowerCase();
+      const args = parts.slice(1).map(a => a.replace(/^["']|["']$/g, ''));
+      if (COMMANDS[cmd]) {
+        try { COMMANDS[cmd].run(args); }
+        catch (e) { print(`<span style="color:var(--accent-red);">Error: ${escapeHtml(e.message)}</span>`); }
+      } else {
+        print(`<span style="color:var(--accent-red);">command not found: ${escapeHtml(cmd)}</span>`);
       }
-    },
-    'history-clear': { desc: 'Borra el historial', run: () => { history = []; localStorage.removeItem('shell-history'); print('Historial borrado'); } },
-    reboot: {
-      desc: 'Reinicia la página',
-      run: () => { print('Reiniciando...'); setTimeout(() => location.reload(), 400); }
-    },
-    exit: { desc: 'Cierra la terminal', run: () => closeWindow('shell') }
-  };
-
-  function print(html) {
-    output.innerHTML += `<div style="margin:2px 0;">${html}</div>`;
-    output.scrollTop = output.scrollHeight;
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-
-  function runCommand(raw) {
-    const trimmed = raw.trim();
-    if (!trimmed) return;
-    // Historial
-    history.push(trimmed);
-    if (history.length > 100) history.shift();
-    localStorage.setItem('shell-history', JSON.stringify(history));
-    histIdx = history.length;
-    draft = '';
-
-    // Echo
-    output.innerHTML += `<div style="margin-top:6px;"><span style="color:var(--accent-cyan);">$</span> ${escapeHtml(trimmed)}</div>`;
-
-    // Parse: nombre + args (respetando comillas simples)
-    const parts = trimmed.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g) || [];
-    const cmd = parts[0].toLowerCase();
-    const args = parts.slice(1).map(a => a.replace(/^["']|["']$/g, ''));
-
-    if (COMMANDS[cmd]) {
-      try { COMMANDS[cmd].run(args); }
-      catch (e) { print(`<span style="color:var(--accent-red);">Error: ${e.message}</span>`); }
-    } else {
-      print(`<span style="color:var(--accent-red);">command not found: ${escapeHtml(cmd)}</span>`);
-      print(`<span style="color:var(--text-muted);">Prueba: <span style="color:var(--accent-cyan);">help</span></span>`);
+      output.scrollTop = output.scrollHeight;
+      State.shellCmdCount++;
+      Achievements.check('shell_commands', State.shellCmdCount);
     }
-    output.scrollTop = output.scrollHeight;
-  }
 
-  input.addEventListener('keydown', (e) => {
-    playKeySound();
-
-    if (e.key === 'Enter') {
-      runCommand(input.value);
-      input.value = '';
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
-      const val = input.value.toLowerCase();
-      const matches = Object.keys(COMMANDS).filter(c => c.startsWith(val));
-      if (matches.length === 1) {
-        input.value = matches[0] + ' ';
-      } else if (matches.length > 1) {
-        print(`<span style="color:var(--text-muted);">${matches.join('  ')}</span>`);
+    input.addEventListener('keydown', (e) => {
+      playKeySound();
+      if (e.key === 'Enter') { runCommand(input.value); input.value = ''; }
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        const val = input.value.toLowerCase();
+        const matches = Object.keys(COMMANDS).filter(c => c.startsWith(val));
+        if (matches.length === 1) input.value = matches[0] + ' ';
+        else if (matches.length > 1) print(`<span style="color:var(--text-muted);">${matches.join('  ')}</span>`);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (histIdx === history.length) draft = input.value;
+        if (histIdx > 0) { histIdx--; input.value = history[histIdx]; }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (histIdx < history.length - 1) { histIdx++; input.value = history[histIdx]; }
+        else if (histIdx === history.length - 1) { histIdx++; input.value = draft; }
+      } else if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) {
+        e.preventDefault();
+        output.innerHTML = '';
+      } else if (e.ctrlKey && (e.key === 'c' || e.key === 'C') && input.selectionStart === input.selectionEnd) {
+        e.preventDefault();
+        output.innerHTML += `<div style="margin-top:6px;"><span style="color:var(--accent-cyan);">$</span> ${escapeHtml(input.value)} <span style="color:var(--text-muted);">^C</span></div>`;
+        input.value = '';
       }
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (histIdx === history.length) draft = input.value;
-      if (histIdx > 0) { histIdx--; input.value = history[histIdx]; }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (histIdx < history.length - 1) { histIdx++; input.value = history[histIdx]; }
-      else if (histIdx === history.length - 1) { histIdx++; input.value = draft; }
-    } else if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) {
-      e.preventDefault();
-      output.innerHTML = '';
-    } else if (e.ctrlKey && (e.key === 'c' || e.key === 'C') && input.selectionStart === input.selectionEnd) {
-      e.preventDefault();
-      output.innerHTML += `<div style="margin-top:6px;"><span style="color:var(--accent-cyan);">$</span> ${escapeHtml(input.value)} <span style="color:var(--text-muted);">^C</span></div>`;
-      input.value = '';
-    }
-  });
+    });
 
-  // Click en cualquier parte de la ventana → focus en input
-  win.querySelector('.window-body').addEventListener('click', () => input.focus());
-  return win;
-},
+    win.querySelector('.window-body').addEventListener('click', () => input.focus());
+    return win;
+  },
 
   piano: () => {
     const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
@@ -865,15 +1626,13 @@ const BUILDERS = {
     });
     const body = `
       <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">🎹 PIANO (A,S,D,F,G,H,J,K)</h2>
-      <div style="margin-top:20px; display:flex; justify-content:center;" id="pianoContainer">${keysHtml}</div>
-    `;
+      <div style="margin-top:20px; display:flex; justify-content:center;">${keysHtml}</div>`;
     const win = createWindow({ id: 'piano', title: 'Piano Virtual', body });
     if (win) {
       const keys = win.querySelectorAll('.piano-key');
       const keyMap = { 'a': 0, 's': 1, 'd': 2, 'f': 3, 'g': 4, 'h': 5, 'j': 6, 'k': 7 };
       const handleKey = (e) => {
         if (!win.classList.contains('focused')) return;
-        // FIX: no disparar si el foco está en un input
         if (document.activeElement && ['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
         const idx = keyMap[e.key.toLowerCase()];
         if (idx !== undefined) {
@@ -888,13 +1647,12 @@ const BUILDERS = {
         k.onmouseup = () => { k.style.background = ''; };
         k.onmouseleave = () => { k.style.background = ''; };
       });
-      const baseCleanup = win._cleanup;
-      win._cleanup = () => { document.removeEventListener('keydown', handleKey); if (baseCleanup) baseCleanup(); };
+      const base = win._cleanup;
+      win._cleanup = () => { document.removeEventListener('keydown', handleKey); if (base) base(); };
     }
     return win;
   },
 
-  // FIX COMPLETO: Drum Machine funcional
   drum: () => {
     const body = `
       <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">🥁 DRUM MACHINE</h2>
@@ -903,10 +1661,9 @@ const BUILDERS = {
       </div>
       <div id="drumGrid" style="display:grid;grid-template-columns:50px repeat(16,1fr);gap:2px;margin-top:15px;"></div>
       <div style="margin-top:15px;display:flex;gap:8px;">
-        <button id="drumPlayBtn" style="background:var(--text-primary);color:var(--bg-primary);padding:6px 15px;border:none;border-radius:3px;cursor:pointer;font-weight:bold;flex:1;">▶ PLAY</button>
-        <button onclick="clearDrum()" style="background:transparent;border:1px solid var(--border-dim);color:var(--text-primary);padding:6px 15px;border-radius:3px;cursor:pointer;">CLEAR</button>
-      </div>
-    `;
+        <button id="drumPlayBtn" style="background:var(--text-primary);color:var(--bg-primary);padding:6px 15px;border:none;border-radius:3px;cursor:pointer;font-weight:bold;flex:1;font-family:var(--font-mono);">▶ PLAY</button>
+        <button onclick="clearDrum()" style="background:transparent;border:1px solid var(--border-dim);color:var(--text-primary);padding:6px 15px;border-radius:3px;cursor:pointer;font-family:var(--font-mono);">CLEAR</button>
+      </div>`;
     const win = createWindow({ id: 'drum', title: 'Drum Sequencer', body });
     if (win) {
       const grid = win.querySelector('#drumGrid');
@@ -922,7 +1679,7 @@ const BUILDERS = {
           const c = +cell.dataset.c, s = +cell.dataset.s;
           State.drum.grid[c][s] = !State.drum.grid[c][s];
           cell.classList.toggle('on', State.drum.grid[c][s]);
-          playBeep([100,200,600,1500][c], 0.05, 'sine', 0.08);
+          playBeep([100, 200, 600, 1500][c], 0.05, 'sine', 0.08);
         };
       });
       win.querySelector('#drumBpm').addEventListener('change', (e) => {
@@ -934,15 +1691,244 @@ const BUILDERS = {
         else startDrum(win);
         win.querySelector('#drumPlayBtn').textContent = State.drum.playing ? '⏸ STOP' : '▶ PLAY';
       };
-      const baseCleanup = win._cleanup;
-      win._cleanup = () => { stopDrum(); if (baseCleanup) baseCleanup(); };
+      const base = win._cleanup;
+      win._cleanup = () => { stopDrum(); if (base) base(); };
     }
     return win;
   },
 
-  // =====================================================================
-// SNAKE v2 — dificultad + highscore por dificultad
-// =====================================================================
+  snake: () => {
+    const body = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:0.8rem;">
+        <span>Score: <span id="sScore" style="color:var(--accent-yellow);">0</span></span>
+        <span>High: <span id="sHigh" style="color:var(--accent-magenta);">0</span></span>
+      </div>
+      <div style="display:flex;justify-content:center;gap:6px;margin-bottom:10px;font-size:0.72rem;">
+        <button class="s-diff" data-diff="easy">FÁCIL</button>
+        <button class="s-diff active" data-diff="normal">NORMAL</button>
+        <button class="s-diff" data-diff="hard">DIFÍCIL</button>
+        <button class="s-diff" data-diff="insane">INSANO</button>
+      </div>
+      <canvas id="snakeC" width="400" height="400" style="border:1px solid var(--border-primary);background:#000;display:block;margin:0 auto;max-width:100%;"></canvas>
+      <div style="display:flex;justify-content:center;margin-top:10px;">
+        <button id="snakeRestart" style="background:var(--text-primary);color:var(--bg-primary);padding:5px 14px;border:none;border-radius:3px;cursor:pointer;font-weight:bold;font-size:0.75rem;font-family:var(--font-mono);">↻ Reiniciar</button>
+      </div>
+      <div class="dpad">
+        <div class="dpad-empty"></div><div class="dpad-btn" onclick="snakeDir('up')">↑</div><div class="dpad-empty"></div>
+        <div class="dpad-btn" onclick="snakeDir('left')">←</div><div class="dpad-empty"></div><div class="dpad-btn" onclick="snakeDir('right')">→</div>
+        <div class="dpad-empty"></div><div class="dpad-btn" onclick="snakeDir('down')">↓</div><div class="dpad-empty"></div>
+      </div>`;
+    const win = createWindow({ id: 'snake', title: 'Snake.exe', body, className: 'game-window' });
+    if (win) {
+      const styleDiff = (btn, on) => {
+        btn.classList.toggle('active', on);
+        btn.style.cssText = on
+          ? 'background:var(--text-primary);border:1px solid var(--text-primary);color:var(--bg-primary);padding:4px 10px;border-radius:3px;cursor:pointer;font-weight:bold;font-family:var(--font-mono);'
+          : 'background:transparent;border:1px solid var(--border-dim);color:var(--text-secondary);padding:4px 10px;border-radius:3px;cursor:pointer;font-family:var(--font-mono);';
+      };
+      win.querySelectorAll('.s-diff').forEach(b => styleDiff(b, b.dataset.diff === 'normal'));
+      win.querySelectorAll('.s-diff').forEach(btn => {
+        btn.onclick = () => {
+          win.querySelectorAll('.s-diff').forEach(b => styleDiff(b, b === btn));
+          restartSnake(win, btn.dataset.diff);
+        };
+      });
+      win.querySelector('#snakeRestart').onclick = () => {
+        const active = win.querySelector('.s-diff.active');
+        restartSnake(win, active ? active.dataset.diff : 'normal');
+      };
+      setTimeout(() => startSnake(win, 'normal'), 50);
+    }
+    return win;
+  },
+
+  tetris: () => {
+    const body = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:0.8rem;">
+        <span>Score: <span id="tScore" style="color:var(--accent-yellow);">0</span></span>
+        <span>Lines: <span id="tLines" style="color:var(--accent-magenta);">0</span></span>
+        <span>Lvl: <span id="tLevel" style="color:var(--accent-cyan);">1</span></span>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <canvas id="tHold" width="60" height="60" style="border:1px solid var(--border-dim);background:#000;border-radius:4px;"></canvas>
+        <canvas id="tNext" width="80" height="60" style="border:1px solid var(--border-dim);background:#000;border-radius:4px;flex:1;"></canvas>
+      </div>
+      <canvas id="tetrisC" width="240" height="480" style="border:1px solid var(--border-primary);background:#000;display:block;margin:0 auto;max-width:100%;"></canvas>
+      <div class="dpad">
+        <div class="dpad-empty"></div><div class="dpad-btn" onclick="tetrisMove('rotate')">↻</div><div class="dpad-empty"></div>
+        <div class="dpad-btn" onclick="tetrisMove('left')">←</div><div class="dpad-btn" onclick="tetrisMove('down')">↓</div><div class="dpad-btn" onclick="tetrisMove('right')">→</div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button onclick="tetrisMove('hardDrop')" style="flex:1;background:var(--accent-magenta);color:#000;border:none;padding:5px;border-radius:3px;cursor:pointer;font-weight:bold;font-size:0.72rem;font-family:var(--font-mono);">⤓ DROP</button>
+        <button onclick="tetrisMove('hold')" style="flex:1;background:transparent;border:1px solid var(--border-primary);color:var(--text-primary);padding:5px;border-radius:3px;cursor:pointer;font-weight:bold;font-size:0.72rem;font-family:var(--font-mono);">HOLD</button>
+      </div>`;
+    const win = createWindow({ id: 'tetris', title: 'Tetris.exe', body, className: 'game-window' });
+    if (win) setTimeout(() => startTetris(win), 50);
+    return win;
+  },
+
+  '2048': () => {
+    const body = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:0.8rem;">
+        <span>Score: <span id="g2048Score" style="color:var(--accent-yellow);">0</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--bg-secondary);padding:8px;border-radius:5px;width:100%;max-width:300px;margin:0 auto;aspect-ratio:1;" id="grid2048"></div>
+      <div class="dpad">
+        <div class="dpad-empty"></div><div class="dpad-btn" onclick="move2048('up')">↑</div><div class="dpad-empty"></div>
+        <div class="dpad-btn" onclick="move2048('left')">←</div><div class="dpad-btn" onclick="move2048('down')">↓</div><div class="dpad-btn" onclick="move2048('right')">→</div>
+      </div>`;
+    const win = createWindow({ id: '2048', title: '2048.exe', body, className: 'game-window' });
+    if (win) setTimeout(() => start2048(win), 50);
+    return win;
+  },
+
+  hack: () => {
+    const body = `
+      <h2 style="color:var(--accent-red);text-align:center;">⚠️ FIREWALL DETECTADO</h2>
+      <p style="font-size:0.8rem;text-align:center;margin:10px 0;">Adivina la contraseña de 4 dígitos.</p>
+      <div style="font-size:2rem;text-align:center;color:var(--accent-red);margin:20px 0;" id="hackTimer">15s</div>
+      <input type="text" class="hack-input" id="hackInput" maxlength="4" placeholder="0000" autocomplete="off">
+      <div id="hackLog" style="font-size:0.75rem;color:var(--text-muted);margin-top:15px;text-align:center;"></div>`;
+    const win = createWindow({ id: 'hack', title: 'BruteForce.sh', body });
+    if (win) startHack(win);
+    return win;
+  },
+
+  leaderboard: () => {
+    const games = [
+      { key: 'snake', name: '🐍 Snake' },
+      { key: 'tetris', name: '🧱 Tetris' },
+      { key: '2048', name: '🔢 2048' },
+      { key: 'hack', name: '💻 Hackeo' }
+    ];
+    const body = `
+      <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">🏆 LEADERBOARD</h2>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:14px;">
+        ${games.map(g => {
+          const top = Leaderboard.top(g.key, 5);
+          return `<div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="color:var(--accent-cyan);font-weight:bold;">${g.name}</span>
+              ${top.length > 0 ? `<button class="share-btn" onclick="Share.leaderboard('${g.key}')">📤 Compartir</button>` : ''}
+            </div>
+            ${top.length === 0
+              ? `<div style="color:var(--text-muted);font-size:0.75rem;padding:6px;">Aún sin puntuaciones. ¡Sé el primero!</div>`
+              : `<div style="font-size:0.78rem;">
+                  ${top.map((e, i) => {
+                    const icons = ['🥇','🥈','🥉','4.','5.'];
+                    return `<div style="display:grid;grid-template-columns:28px 1fr auto auto;gap:8px;padding:4px 6px;border-bottom:1px solid var(--border-dim);align-items:center;">
+                      <span>${icons[i]}</span>
+                      <span style="color:var(--text-secondary);">${new Date(e.date).toLocaleDateString('es-ES')}${e.difficulty ? ' · ' + e.difficulty : ''}</span>
+                      <span style="color:var(--accent-yellow);font-weight:bold;">${e.score}</span>
+                      ${i === 0 ? `<button class="share-btn" onclick='Share.record("${g.key}", ${e.score}, ${JSON.stringify(e)})' title="Compartir">📤</button>` : '<span></span>'}
+                    </div>`;
+                  }).join('')}
+                </div>`}
+          </div>`;
+        }).join('')}
+      </div>`;
+    return createWindow({ id: 'leaderboard', title: 'leaderboard.json', body });
+  },
+
+  achievements: () => {
+    const body = `
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">
+        <h2 style="color:var(--accent-yellow);">🏅 LOGROS <span style="font-size:0.7rem;color:var(--text-muted);">(${Achievements.count()}/${Achievements.DEFS.length})</span></h2>
+        <button class="share-btn" onclick="Share.progress()">📤 Compartir</button>
+      </div>
+      <div class="achievements-body" style="margin-top:12px;">${Achievements.renderPanel()}</div>`;
+    return createWindow({ id: 'achievements', title: 'achievements', body });
+  },
+
+  settings: () => {
+    const body = `
+      <h2 style="color:var(--accent-yellow);border-bottom:1px dashed var(--border-dim);padding-bottom:5px;">⚙️ AJUSTES</h2>
+      <div style="margin-top:16px;">
+        <div style="color:var(--accent-cyan);font-weight:bold;margin-bottom:10px;font-size:0.85rem;">🔔 Notificaciones</div>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;line-height:1.5;">
+          Recibe notificaciones nativas cuando estés en otra pestaña: nuevos récords, logros desbloqueados y avisos del sistema.
+        </p>
+        <button class="app-btn" id="notifToggleBtn">${Notifications.enabled ? '🔕 Desactivar notificaciones' : '🔔 Activar notificaciones'}</button>
+        ${Notifications.permission === 'denied' ? `<div style="font-size:0.7rem;color:var(--accent-red);text-align:center;margin-top:6px;">⚠ Bloqueaste las notificaciones. Restablécelas en ajustes del navegador.</div>` : ''}
+        <div style="font-size:0.7rem;color:var(--text-muted);text-align:center;margin-top:4px;">Estado: ${Notifications.enabled ? '✓ Activadas' : 'Desactivadas'} · Permiso: ${Notifications.permission}</div>
+      </div>
+      <div style="margin-top:22px;">
+        <div style="color:var(--accent-cyan);font-weight:bold;margin-bottom:10px;font-size:0.85rem;">💾 Backup de datos</div>
+        <button class="app-btn" onclick="Backup.export()">📤 Exportar backup (.json)</button>
+        <label class="app-btn" style="display:block;text-align:center;background:transparent;border:1px solid var(--border-primary);color:var(--text-primary);cursor:pointer;">
+          📥 Importar backup
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="Backup.handleFile(this)">
+        </label>
+        <button class="app-btn" style="background:transparent;border:1px solid var(--accent-red);color:var(--accent-red);" onclick="Backup.confirmReset()">🗑️ Borrar todos los datos</button>
+      </div>
+      <div style="margin-top:22px;">
+        <div style="color:var(--accent-cyan);font-weight:bold;margin-bottom:10px;font-size:0.85rem;">🎮 Modo Kiosko</div>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;line-height:1.5;">Pantalla completa, sin distracciones. Sal con ESC×3 o ⏻ SALIR.</p>
+        <button class="app-btn" onclick="Kiosk.enter()">🖥️ Activar Kiosko</button>
+      </div>
+      <div style="margin-top:22px;">
+        <div style="color:var(--accent-cyan);font-weight:bold;margin-bottom:10px;font-size:0.85rem;">📤 Compartir</div>
+        <button class="app-btn" style="background:transparent;border:1px solid var(--border-primary);color:var(--text-primary);" onclick="Share.progress()">📋 Compartir mi progreso</button>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-align:center;margin-top:4px;">${Share.isAvailable() ? '✓ Web Share API disponible' : '📋 Usando portapapeles'}</div>
+      </div>
+      <div id="importPreview" style="display:none;margin-top:18px;padding:12px;background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:4px;">
+        <div style="color:var(--accent-yellow);font-weight:bold;margin-bottom:10px;">📦 Preview del backup:</div>
+        <div id="importPreviewContent" style="font-size:0.78rem;line-height:1.6;"></div>
+        <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;">
+          <button onclick="Backup.doImport('merge')" style="flex:1;min-width:120px;background:var(--text-primary);color:var(--bg-primary);border:none;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:var(--font-mono);font-weight:bold;font-size:0.78rem;">🔀 Fusionar</button>
+          <button onclick="Backup.doImport('replace')" style="flex:1;min-width:120px;background:var(--accent-red);color:#fff;border:none;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:var(--font-mono);font-weight:bold;font-size:0.78rem;">⚠️ Reemplazar</button>
+          <button onclick="Backup.cancelImport()" style="background:transparent;border:1px solid var(--border-dim);color:var(--text-muted);padding:8px 12px;border-radius:4px;cursor:pointer;font-family:var(--font-mono);font-size:0.78rem;">✕</button>
+        </div>
+      </div>`;
+    const win = createWindow({ id: 'settings', title: 'settings.app', body });
+    if (win) {
+      const btn = win.querySelector('#notifToggleBtn');
+      btn.onclick = () => {
+        if (Notifications.enabled) {
+          Notifications.disable();
+          btn.textContent = '🔔 Activar notificaciones';
+        } else {
+          Notifications.toggle();
+          setTimeout(() => {
+            btn.textContent = Notifications.enabled ? '🔕 Desactivar notificaciones' : '🔔 Activar notificaciones';
+          }, 400);
+        }
+      };
+    }
+    return win;
+  }
+};
+
+/* =====================================================================
+   HELPERS (genPassword, copyPassword, playMorse)
+   ===================================================================== */
+window.genPassword = (len) => {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+  let pass = "";
+  for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+  document.getElementById('passResult').value = pass;
+  playBeep(1000, 0.05);
+};
+window.copyPassword = () => {
+  const val = document.getElementById('passResult').value;
+  navigator.clipboard.writeText(val).then(() => toast("📋 Copiado")).catch(() => toast("⚠ No se pudo copiar", true));
+};
+window.playMorse = () => {
+  const text = document.getElementById('morseResult').value;
+  if (!text) return;
+  let time = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '.') { setTimeout(() => playBeep(800, 0.1), time); time += 150; }
+    else if (c === '-') { setTimeout(() => playBeep(800, 0.3), time); time += 350; }
+    else if (c === ' ') { time += 300; }
+  }
+};
+window.closeHelp = () => document.getElementById('helpOverlay').classList.remove('open');
+
+/* =====================================================================
+   SNAKE
+   ===================================================================== */
 let snakeGame;
 const SNAKE_DIFFS = {
   easy:   { speed: 180, walls: false, name: 'FÁCIL'   },
@@ -950,7 +1936,6 @@ const SNAKE_DIFFS = {
   hard:   { speed: 80,  walls: true,  name: 'DIFÍCIL' },
   insane: { speed: 55,  walls: true,  name: 'INSANO'  }
 };
-
 window.snakeDir = (d) => {
   if (!snakeGame) return;
   if (d === 'up'    && snakeGame.dir.y === 0) snakeGame.nextDir = {x:0,  y:-1};
@@ -958,17 +1943,14 @@ window.snakeDir = (d) => {
   if (d === 'left'  && snakeGame.dir.x === 0) snakeGame.nextDir = {x:-1, y:0};
   if (d === 'right' && snakeGame.dir.x === 0) snakeGame.nextDir = {x:1,  y:0};
 };
-
 function restartSnake(win, diff) {
   if (snakeGame && snakeGame.cleanup) snakeGame.cleanup();
   startSnake(win, diff || 'normal');
 }
-
 function startSnake(win, difficulty = 'normal') {
   const cfg = SNAKE_DIFFS[difficulty] || SNAKE_DIFFS.normal;
   const canvas = win.querySelector('#snakeC'), ctx = canvas.getContext('2d');
   const scoreEl = win.querySelector('#sScore'), highEl = win.querySelector('#sHigh');
-
   const highKey = 'snake-high-' + difficulty;
   let high = parseInt(localStorage.getItem(highKey) || '0');
   highEl.textContent = high;
@@ -977,8 +1959,8 @@ function startSnake(win, difficulty = 'normal') {
   let snake = [{x:10, y:10}, {x:9, y:10}, {x:8, y:10}];
   let dir = {x:1, y:0};
   let food = {x:15, y:10};
-  let score = 0, loop = null, paused = false;
-  let particles = []; // efecto visual al comer
+  let score = 0, loop = null;
+  let particles = [];
 
   snakeGame = { dir, nextDir: dir, cleanup: null };
 
@@ -994,69 +1976,45 @@ function startSnake(win, difficulty = 'normal') {
   function gameOver(reason) {
     clearInterval(loop);
     playBeep(180, 0.5, 'sawtooth');
-    if (score > high) {
-      high = score;
-      localStorage.setItem(highKey, high);
-      highEl.textContent = high;
-      toast(`🏆 ¡Nuevo récord en ${cfg.name}! ${high} pts`);
-    }
-    const PRIMARY = cssVar('--accent-red');
+    if (score > high) { high = score; localStorage.setItem(highKey, high); highEl.textContent = high; }
+    Leaderboard.submit('snake', score, { difficulty });
+    Achievements.check('score_snake', score, { difficulty });
+
     ctx.fillStyle = 'rgba(0,0,0,0.78)';
     ctx.fillRect(0, 0, 400, 400);
-    ctx.fillStyle = PRIMARY;
+    ctx.fillStyle = cssVar('--accent-red');
     ctx.font = 'bold 26px JetBrains Mono, monospace';
     ctx.textAlign = 'center';
     ctx.fillText('GAME OVER', 200, 190);
     ctx.font = '14px JetBrains Mono, monospace';
     ctx.fillStyle = cssVar('--text-secondary');
     ctx.fillText(reason, 200, 220);
-    ctx.fillText('Pulsa "Reiniciar" para otra', 200, 250);
+    ctx.fillText('Pulsa "Reiniciar"', 200, 250);
     ctx.textAlign = 'start';
   }
 
   function tick() {
-    if (paused) return;
     dir = snakeGame.nextDir;
     snakeGame.dir = dir;
-
     let head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
-    // Paredes
     if (cfg.walls) {
-      if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
-        return gameOver('Chocaste con el muro');
-      }
+      if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) return gameOver('Chocaste con el muro');
     } else {
-      // Wrap-around en modo fácil
       head.x = (head.x + COLS) % COLS;
       head.y = (head.y + ROWS) % ROWS;
     }
-
-    // Auto-colisión
-    if (snake.some(s => s.x === head.x && s.y === head.y)) {
-      return gameOver('Te mordiste');
-    }
-
+    if (snake.some(s => s.x === head.x && s.y === head.y)) return gameOver('Te mordiste');
     snake.unshift(head);
-
     if (head.x === food.x && head.y === food.y) {
       const points = { easy: 5, normal: 10, hard: 20, insane: 40 }[difficulty];
       score += points;
       scoreEl.textContent = score;
       playBeep(880, 0.08);
-      // partículas
       for (let i = 0; i < 8; i++) {
-        particles.push({
-          x: food.x*CELL + CELL/2, y: food.y*CELL + CELL/2,
-          vx: (Math.random()-0.5)*4, vy: (Math.random()-0.5)*4,
-          life: 1
-        });
+        particles.push({ x: food.x*CELL + CELL/2, y: food.y*CELL + CELL/2, vx: (Math.random()-0.5)*4, vy: (Math.random()-0.5)*4, life: 1 });
       }
       placeFood();
-    } else {
-      snake.pop();
-    }
-
+    } else snake.pop();
     draw();
   }
 
@@ -1064,31 +2022,20 @@ function startSnake(win, difficulty = 'normal') {
     const PRIMARY = cssVar('--text-primary');
     const SECONDARY = cssVar('--text-secondary');
     const ACCENT = cssVar('--accent-yellow');
-
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, 400, 400);
-
-    // Cuadrícula sutil
-    ctx.strokeStyle = PRIMARY;
-    ctx.globalAlpha = 0.04;
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 400, 400);
+    ctx.strokeStyle = PRIMARY; ctx.globalAlpha = 0.04;
     for (let i = 1; i < COLS; i++) {
       ctx.beginPath(); ctx.moveTo(i*CELL, 0); ctx.lineTo(i*CELL, 400); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, i*CELL); ctx.lineTo(400, i*CELL); ctx.stroke();
     }
     ctx.globalAlpha = 1;
-
-    // Comida (pulsante)
     const pulse = 0.6 + 0.4 * Math.sin(Date.now() / 200);
-    ctx.fillStyle = ACCENT;
-    ctx.globalAlpha = pulse;
+    ctx.fillStyle = ACCENT; ctx.globalAlpha = pulse;
     ctx.fillRect(food.x*CELL + 2, food.y*CELL + 2, CELL-4, CELL-4);
     ctx.globalAlpha = 1;
-
-    // Serpiente
     snake.forEach((s, i) => {
       ctx.fillStyle = i === 0 ? SECONDARY : PRIMARY;
       ctx.fillRect(s.x*CELL + 1, s.y*CELL + 1, CELL-2, CELL-2);
-      // ojos en la cabeza
       if (i === 0) {
         ctx.fillStyle = '#000';
         const ex = s.x*CELL, ey = s.y*CELL;
@@ -1098,20 +2045,15 @@ function startSnake(win, difficulty = 'normal') {
         else                  { ctx.fillRect(ex+5,  ey+13, 3, 3); ctx.fillRect(ex+12, ey+13, 3, 3); }
       }
     });
-
-    // Partículas
     particles.forEach(p => {
-      ctx.globalAlpha = p.life;
-      ctx.fillStyle = ACCENT;
-      ctx.fillRect(p.x, p.y, 3, 3);
+      ctx.globalAlpha = p.life; ctx.fillStyle = ACCENT; ctx.fillRect(p.x, p.y, 3, 3);
       p.x += p.vx; p.y += p.vy; p.life -= 0.06;
     });
     particles = particles.filter(p => p.life > 0);
     ctx.globalAlpha = 1;
   }
 
-  placeFood();
-  draw();
+  placeFood(); draw();
   loop = setInterval(tick, cfg.speed);
 
   const keyH = (e) => {
@@ -1124,25 +2066,15 @@ function startSnake(win, difficulty = 'normal') {
     else if (e.key === 'ArrowRight') snakeDir('right');
   };
   document.addEventListener('keydown', keyH);
-
-  snakeGame.cleanup = () => {
-    clearInterval(loop);
-    document.removeEventListener('keydown', keyH);
-  };
-
-  // Integrar con el sistema de cleanup de ventanas
-  const baseCleanup = win._cleanup;
-  win._cleanup = () => {
-    if (snakeGame && snakeGame.cleanup) snakeGame.cleanup();
-    if (baseCleanup) baseCleanup();
-  };
+  snakeGame.cleanup = () => { clearInterval(loop); document.removeEventListener('keydown', keyH); };
+  const base = win._cleanup;
+  win._cleanup = () => { if (snakeGame && snakeGame.cleanup) snakeGame.cleanup(); if (base) base(); };
 }
 
-  // =====================================================================
-// TETRIS v2 — ghost piece, hold, niveles, bolsa 7-bag
-// =====================================================================
+/* =====================================================================
+   TETRIS
+   ===================================================================== */
 let tGame;
-
 const TETROMINOES = [
   { type: 'I', shape: [[1,1,1,1]], color: '#39d0d8' },
   { type: 'O', shape: [[1,1],[1,1]], color: '#ffd580' },
@@ -1152,11 +2084,7 @@ const TETROMINOES = [
   { type: 'S', shape: [[0,1,1],[1,1,0]], color: '#7ee787' },
   { type: 'Z', shape: [[1,1,0],[0,1,1]], color: '#ff5555' }
 ];
-
-function tRotateCW(shape) {
-  return shape[0].map((_, i) => shape.map(row => row[i]).reverse());
-}
-
+function tRotateCW(shape) { return shape[0].map((_, i) => shape.map(row => row[i]).reverse()); }
 function tCollide(x, y, shape, board) {
   for (let r = 0; r < shape.length; r++) {
     for (let c = 0; c < shape[r].length; c++) {
@@ -1168,21 +2096,14 @@ function tCollide(x, y, shape, board) {
   }
   return false;
 }
-
 window.tetrisMove = (dir) => {
   if (!tGame || tGame.over) return;
   const { piece, pos, board } = tGame;
-
   if (dir === 'rotate') {
     const rotated = tRotateCW(piece.shape);
-    // wall kicks básicos
-    const kicks = [0, -1, 1, -2, 2];
-    for (const k of kicks) {
+    for (const k of [0, -1, 1, -2, 2]) {
       if (!tCollide(pos.x + k, pos.y, rotated, board)) {
-        piece.shape = rotated;
-        pos.x += k;
-        playBeep(700, 0.03);
-        break;
+        piece.shape = rotated; pos.x += k; playBeep(700, 0.03); break;
       }
     }
   } else if (dir === 'left'  && !tCollide(pos.x-1, pos.y, piece.shape, board)) pos.x--;
@@ -1214,17 +2135,15 @@ window.tetrisMove = (dir) => {
   }
   tGame.draw();
 };
-
 function startTetris(win) {
   const canvas = win.querySelector('#tetrisC'), ctx = canvas.getContext('2d');
   const holdC = win.querySelector('#tHold'), hctx = holdC.getContext('2d');
   const nextC = win.querySelector('#tNext'), nctx = nextC.getContext('2d');
   const scoreEl = win.querySelector('#tScore'), linesEl = win.querySelector('#tLines'), levelEl = win.querySelector('#tLevel');
   const CELL = 20;
-
   let bag = [];
   function nextFromBag() {
-    if (bag.length === 0) {
+    if (!bag.length) {
       bag = [...TETROMINOES];
       for (let i = bag.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1233,18 +2152,13 @@ function startTetris(win) {
     }
     return JSON.parse(JSON.stringify(bag.pop()));
   }
-
   tGame = {
     board: Array.from({length: 24}, () => Array(12).fill(0)),
     score: 0, lines: 0, level: 1, over: false,
-    held: null, canHold: true, nextQueue: [],
-    dropInterval: 500
+    held: null, canHold: true, nextQueue: [], dropInterval: 500, _submitted: false
   };
-
   tGame.spawn = () => {
-    if (tGame.nextQueue.length < 2) {
-      while (tGame.nextQueue.length < 3) tGame.nextQueue.push(nextFromBag());
-    }
+    while (tGame.nextQueue.length < 3) tGame.nextQueue.push(nextFromBag());
     const p = tGame.nextQueue.shift();
     tGame.piece = p;
     tGame.pos = { x: Math.floor(12/2) - Math.ceil(p.shape[0].length/2), y: 0 };
@@ -1252,17 +2166,17 @@ function startTetris(win) {
     if (tCollide(tGame.pos.x, tGame.pos.y, p.shape, tGame.board)) {
       tGame.over = true;
       playBeep(120, 0.5, 'sawtooth');
+      if (!tGame._submitted) {
+        tGame._submitted = true;
+        Leaderboard.submit('tetris', tGame.score, { lines: tGame.lines, level: tGame.level });
+      }
     }
     tGame.drawNext();
   };
-
   tGame.lockPiece = () => {
     tGame.piece.shape.forEach((row, r) => row.forEach((val, c) => {
-      if (val && tGame.pos.y + r >= 0) {
-        tGame.board[tGame.pos.y + r][tGame.pos.x + c] = tGame.piece.color;
-      }
+      if (val && tGame.pos.y + r >= 0) tGame.board[tGame.pos.y + r][tGame.pos.x + c] = tGame.piece.color;
     }));
-    // Limpiar líneas
     let cleared = 0;
     for (let r = 23; r >= 0; r--) {
       if (tGame.board[r].every(c => c)) {
@@ -1281,76 +2195,52 @@ function startTetris(win) {
       linesEl.textContent = tGame.lines;
       levelEl.textContent = tGame.level;
       playBeep(cleared >= 4 ? 1200 : 660, 0.12);
-      // Reiniciar el interval con nueva velocidad
+      Achievements.check('score_tetris', tGame.score, { lines: tGame.lines, lastClear: cleared });
       clearInterval(tGame._loop);
       tGame._loop = setInterval(() => tGame.tick(), tGame.dropInterval);
     }
     tGame.spawn();
     tGame.draw();
   };
-
-  tGame.tick = (isManual) => {
+  tGame.tick = () => {
     if (tGame.over) return;
-    if (!tCollide(tGame.pos.x, tGame.pos.y + 1, tGame.piece.shape, tGame.board)) {
-      tGame.pos.y++;
-    } else {
-      tGame.lockPiece();
-    }
+    if (!tCollide(tGame.pos.x, tGame.pos.y + 1, tGame.piece.shape, tGame.board)) tGame.pos.y++;
+    else tGame.lockPiece();
     tGame.draw();
   };
-
   tGame.ghostY = () => {
     let y = tGame.pos.y;
     while (!tCollide(tGame.pos.x, y + 1, tGame.piece.shape, tGame.board)) y++;
     return y;
   };
-
   tGame.draw = () => {
     const PRIMARY = cssVar('--text-primary');
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 240, 480);
-
-    // Grid
-    ctx.strokeStyle = PRIMARY;
-    ctx.globalAlpha = 0.06;
+    ctx.strokeStyle = PRIMARY; ctx.globalAlpha = 0.06;
     for (let i = 0; i <= 12; i++) { ctx.beginPath(); ctx.moveTo(i*CELL,0); ctx.lineTo(i*CELL,480); ctx.stroke(); }
     for (let i = 0; i <= 24; i++) { ctx.beginPath(); ctx.moveTo(0,i*CELL); ctx.lineTo(240,i*CELL); ctx.stroke(); }
     ctx.globalAlpha = 1;
-
-    // Board
     tGame.board.forEach((row, r) => row.forEach((c, col) => {
-      if (c) {
-        ctx.fillStyle = c;
-        ctx.fillRect(col*CELL + 1, r*CELL + 1, CELL - 2, CELL - 2);
-      }
+      if (c) { ctx.fillStyle = c; ctx.fillRect(col*CELL + 1, r*CELL + 1, CELL - 2, CELL - 2); }
     }));
-
     if (tGame.piece && !tGame.over) {
-      // GHOST piece
       const gy = tGame.ghostY();
       ctx.globalAlpha = 0.25;
       tGame.piece.shape.forEach((row, r) => row.forEach((val, c) => {
-        if (val) {
-          ctx.fillStyle = tGame.piece.color;
-          ctx.fillRect((tGame.pos.x + c)*CELL + 1, (gy + r)*CELL + 1, CELL - 2, CELL - 2);
-        }
+        if (val) { ctx.fillStyle = tGame.piece.color; ctx.fillRect((tGame.pos.x + c)*CELL + 1, (gy + r)*CELL + 1, CELL - 2, CELL - 2); }
       }));
       ctx.globalAlpha = 1;
-
-      // Pieza activa
       tGame.piece.shape.forEach((row, r) => row.forEach((val, c) => {
         if (val) {
           ctx.fillStyle = tGame.piece.color;
           ctx.fillRect((tGame.pos.x + c)*CELL + 1, (tGame.pos.y + r)*CELL + 1, CELL - 2, CELL - 2);
-          // highlight
           ctx.strokeStyle = 'rgba(255,255,255,0.25)';
           ctx.strokeRect((tGame.pos.x + c)*CELL + 1, (tGame.pos.y + r)*CELL + 1, CELL - 2, CELL - 2);
         }
       }));
     }
-
     if (tGame.over) {
-      ctx.fillStyle = 'rgba(0,0,0,0.8)';
-      ctx.fillRect(0, 0, 240, 480);
+      ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fillRect(0, 0, 240, 480);
       ctx.fillStyle = cssVar('--accent-red');
       ctx.font = 'bold 20px JetBrains Mono, monospace';
       ctx.textAlign = 'center';
@@ -1361,7 +2251,6 @@ function startTetris(win) {
       ctx.textAlign = 'start';
     }
   };
-
   tGame.drawNext = () => {
     nctx.fillStyle = '#000'; nctx.fillRect(0, 0, 80, 60);
     const next = tGame.nextQueue[0];
@@ -1374,7 +2263,6 @@ function startTetris(win) {
       }));
     }
   };
-
   tGame.drawHold = () => {
     hctx.fillStyle = '#000'; hctx.fillRect(0, 0, 60, 60);
     if (tGame.held) {
@@ -1386,12 +2274,8 @@ function startTetris(win) {
       }));
     }
   };
-
-  tGame.spawn();
-  tGame.draw();
-  tGame.drawHold();
+  tGame.spawn(); tGame.draw(); tGame.drawHold();
   tGame._loop = setInterval(() => tGame.tick(), tGame.dropInterval);
-
   const keyH = (e) => {
     if (!win.classList.contains('focused')) return;
     if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key)) e.preventDefault();
@@ -1403,278 +2287,24 @@ function startTetris(win) {
     if (e.key === 'c' || e.key === 'C') tetrisMove('hold');
   };
   document.addEventListener('keydown', keyH);
-
-  const baseCleanup = win._cleanup;
-  win._cleanup = () => {
-    clearInterval(tGame._loop);
-    document.removeEventListener('keydown', keyH);
-    if (baseCleanup) baseCleanup();
-  };
+  const base = win._cleanup;
+  win._cleanup = () => { clearInterval(tGame._loop); document.removeEventListener('keydown', keyH); if (base) base(); };
 }
 
-  '2048': () => {
-    const body = `
-      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:0.8rem;">
-        <span>Score: <span id="g2048Score" style="color:var(--accent-yellow);">0</span></span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--bg-secondary);padding:8px;border-radius:5px;width:100%;max-width:300px;margin:0 auto;aspect-ratio:1;" id="grid2048"></div>
-      <div class="dpad">
-        <div class="dpad-empty"></div><div class="dpad-btn" onclick="move2048('up')">↑</div><div class="dpad-empty"></div>
-        <div class="dpad-btn" onclick="move2048('left')">←</div><div class="dpad-btn" onclick="move2048('down')">↓</div><div class="dpad-btn" onclick="move2048('right')">→</div>
-      </div>
-    `;
-    const win = createWindow({ id: '2048', title: '2048.exe', body, className: 'game-window' });
-    if (win) setTimeout(() => start2048(win), 50);
-    return win;
-  },
-
-  hack: () => {
-    const body = `
-      <h2 style="color:var(--accent-red);text-align:center;">⚠️ FIREWALL DETECTADO</h2>
-      <p style="font-size:0.8rem;text-align:center;margin:10px 0;">Adivina la contraseña de 4 dígitos.</p>
-      <div style="font-size:2rem;text-align:center;color:var(--accent-red);margin:20px 0;" id="hackTimer">15s</div>
-      <input type="text" class="hack-input" id="hackInput" maxlength="4" placeholder="0000" autocomplete="off">
-      <div id="hackLog" style="font-size:0.75rem;color:var(--text-muted);margin-top:15px;text-align:center;"></div>
-    `;
-    const win = createWindow({ id: 'hack', title: 'BruteForce.sh', body });
-    if (win) startHack(win);
-    return win;
-  }
-};
-
-// =====================================================================
-// DRUM MACHINE: funciones globales
-// =====================================================================
-function startDrum(win) {
-  if (State.drum.playing) return;
-  State.drum.playing = true;
-  State.drum.currentStep = 0;
-  const interval = (60 / State.drum.bpm) * 1000 / 4; // 16avos
-  const freqs = [80, 200, 600, 1200];
-  const stepMs = interval;
-
-  State.drum.timer = setInterval(() => {
-    const s = State.drum.currentStep;
-    // Reproducir sonidos activos
-    for (let c = 0; c < 4; c++) {
-      if (State.drum.grid[c][s]) playBeep(freqs[c], 0.06, 'sine', 0.12);
-    }
-    // Resaltar columna actual
-    win.querySelectorAll('.drum-cell.playing').forEach(el => el.classList.remove('playing'));
-    win.querySelectorAll(`.drum-cell[data-s="${s}"]`).forEach(el => el.classList.add('playing'));
-    State.drum.currentStep = (s + 1) % 16;
-  }, stepMs);
-}
-function stopDrum() {
-  State.drum.playing = false;
-  if (State.drum.timer) { clearInterval(State.drum.timer); State.drum.timer = null; }
-  document.querySelectorAll('.drum-cell.playing').forEach(el => el.classList.remove('playing'));
-}
-function clearDrum() {
-  State.drum.grid = Array.from({ length: 4 }, () => Array(16).fill(false));
-  document.querySelectorAll('.drum-cell.on').forEach(el => el.classList.remove('on'));
-}
-
-// =====================================================================
-// GENERADOR / MORSE
-// =====================================================================
-window.genPassword = (len) => {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
-  let pass = "";
-  for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
-  document.getElementById('passResult').value = pass;
-  playBeep(1000, 0.05);
-};
-window.copyPassword = () => {
-  const val = document.getElementById('passResult').value;
-  navigator.clipboard.writeText(val).then(() => toast("📋 Contraseña copiada")).catch(() => toast("⚠ No se pudo copiar", true));
-};
-window.playMorse = () => {
-  const text = document.getElementById('morseResult').value;
-  if (!text) return;
-  let time = 0;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (c === '.') { setTimeout(() => playBeep(800, 0.1), time); time += 150; }
-    else if (c === '-') { setTimeout(() => playBeep(800, 0.3), time); time += 350; }
-    else if (c === ' ') { time += 300; }
-  }
-};
-
-// =====================================================================
-// SNAKE (fix canvas colors)
-// =====================================================================
-let snakeGame;
-window.snakeDir = (d) => {
-  if (!snakeGame) return;
-  if (d === 'up' && snakeGame.dir.y === 0) snakeGame.nextDir = {x:0, y:-1};
-  if (d === 'down' && snakeGame.dir.y === 0) snakeGame.nextDir = {x:0, y:1};
-  if (d === 'left' && snakeGame.dir.x === 0) snakeGame.nextDir = {x:-1, y:0};
-  if (d === 'right' && snakeGame.dir.x === 0) snakeGame.nextDir = {x:1, y:0};
-};
-function startSnake(win) {
-  const canvas = win.querySelector('#snakeC'), ctx = canvas.getContext('2d');
-  const scoreEl = win.querySelector('#sScore'), highEl = win.querySelector('#sHigh');
-  let high = parseInt(localStorage.getItem('snake-high') || '0'); highEl.textContent = high;
-  let snake = [{x:10, y:10}], dir = {x:1, y:0}, food = {x:15, y:10}, score = 0, loop;
-  snakeGame = { dir, nextDir: dir };
-
-  const tick = () => {
-    dir = snakeGame.nextDir; snakeGame.dir = dir;
-    const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
-    if (head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20 || snake.some(s => s.x === head.x && s.y === head.y)) {
-      clearInterval(loop); playBeep(220, 0.4);
-      if (score > high) { high = score; localStorage.setItem('snake-high', high); highEl.textContent = high; }
-      return;
-    }
-    snake.unshift(head);
-    if (head.x === food.x && head.y === food.y) {
-      score += 10; scoreEl.textContent = score;
-      food = {x: Math.floor(Math.random()*20), y: Math.floor(Math.random()*20)};
-      playBeep(880, 0.08);
-    } else snake.pop();
-
-    // FIX: leer colores CSS antes de pintar
-    const PRIMARY = cssVar('--text-primary');
-    const SECONDARY = cssVar('--text-secondary');
-
-    ctx.fillStyle = '#000'; ctx.fillRect(0,0,400,400);
-    ctx.fillStyle = PRIMARY; ctx.fillRect(food.x*20, food.y*20, 18, 18);
-    snake.forEach((s,i) => {
-      ctx.fillStyle = i === 0 ? SECONDARY : PRIMARY;
-      ctx.fillRect(s.x*20, s.y*20, 18, 18);
-    });
-  };
-  loop = setInterval(tick, 110);
-  const keyH = (e) => {
-    if (!win.classList.contains('focused')) return;
-    if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault();
-    if (e.key === 'ArrowUp') snakeDir('up');
-    else if (e.key === 'ArrowDown') snakeDir('down');
-    else if (e.key === 'ArrowLeft') snakeDir('left');
-    else if (e.key === 'ArrowRight') snakeDir('right');
-  };
-  document.addEventListener('keydown', keyH);
-  const baseCleanup = win._cleanup;
-  win._cleanup = () => { clearInterval(loop); document.removeEventListener('keydown', keyH); if (baseCleanup) baseCleanup(); };
-}
-
-// =====================================================================
-// TETRIS (fix canvas colors)
-// =====================================================================
-let tGame;
-window.tetrisMove = (dir) => {
-  if (!tGame) return;
-  const { piece, pos } = tGame;
-  let rotated = piece.shape;
-  if (dir === 'rotate') {
-    rotated = piece.shape[0].map((_, i) => piece.shape.map(row => row[i]).reverse());
-    if (!tCollide(pos.x, pos.y, rotated)) tGame.piece.shape = rotated;
-  } else if (dir === 'left' && !tCollide(pos.x-1, pos.y, piece.shape)) pos.x--;
-  else if (dir === 'right' && !tCollide(pos.x+1, pos.y, piece.shape)) pos.x++;
-  else if (dir === 'down') tGame.tick(true);
-};
-function tCollide(x, y, shape) {
-  const { board } = tGame;
-  for (let r = 0; r < shape.length; r++) {
-    for (let c = 0; c < shape[r].length; c++) {
-      if (!shape[r][c]) continue;
-      const nx = x + c, ny = y + r;
-      if (nx < 0 || nx >= 12 || ny >= 24) return true;
-      if (ny >= 0 && board[ny][nx]) return true;
-    }
-  }
-  return false;
-}
-function startTetris(win) {
-  const canvas = win.querySelector('#tetrisC'), ctx = canvas.getContext('2d');
-  const scoreEl = win.querySelector('#tScore'), linesEl = win.querySelector('#tLines');
-  const CELL = 20;
-  const SHAPES = [
-    { shape: [[1,1,1,1]], color: '#00ff9c' }, { shape: [[1,1],[1,1]], color: '#ffd580' },
-    { shape: [[0,1,0],[1,1,1]], color: '#ff79c6' }, { shape: [[1,0,0],[1,1,1]], color: '#39d0d8' },
-    { shape: [[0,0,1],[1,1,1]], color: '#ffb86c' }, { shape: [[0,1,1],[1,1,0]], color: '#7ee787' },
-    { shape: [[1,1,0],[0,1,1]], color: '#ff5555' }
-  ];
-
-  tGame = { board: Array.from({length: 24}, () => Array(12).fill(0)), score: 0, lines: 0 };
-
-  tGame.spawn = () => {
-    const idx = Math.floor(Math.random() * SHAPES.length);
-    const p = JSON.parse(JSON.stringify(SHAPES[idx]));
-    tGame.piece = p; tGame.pos = { x: Math.floor(12/2) - Math.ceil(p.shape[0].length/2), y: 0 };
-    if (tCollide(tGame.pos.x, tGame.pos.y, p.shape)) { tGame.over = true; }
-  };
-  tGame.spawn();
-
-  tGame.tick = () => {
-    if (tGame.over) return;
-    if (!tCollide(tGame.pos.x, tGame.pos.y + 1, tGame.piece.shape)) tGame.pos.y++;
-    else {
-      tGame.piece.shape.forEach((row, r) => row.forEach((val, c) => {
-        if (val && tGame.pos.y + r >= 0) tGame.board[tGame.pos.y + r][tGame.pos.x + c] = tGame.piece.color;
-      }));
-      let cleared = 0;
-      for (let r = 23; r >= 0; r--) {
-        if (tGame.board[r].every(c => c)) { tGame.board.splice(r, 1); tGame.board.unshift(Array(12).fill(0)); cleared++; r++; }
-      }
-      if (cleared) { tGame.lines += cleared; tGame.score += cleared * 100; scoreEl.textContent = tGame.score; linesEl.textContent = tGame.lines; playBeep(660, 0.1); }
-      tGame.spawn();
-    }
-    drawT();
-  };
-
-  function drawT() {
-    const gridColor = cssVar('--text-primary');
-    ctx.fillStyle = '#000'; ctx.fillRect(0,0,240,480);
-    // Grid tenue usando el color primario
-    ctx.strokeStyle = gridColor;
-    ctx.globalAlpha = 0.08;
-    for(let i=0; i<=12; i++) { ctx.beginPath(); ctx.moveTo(i*CELL,0); ctx.lineTo(i*CELL,480); ctx.stroke(); }
-    for(let i=0; i<=24; i++) { ctx.beginPath(); ctx.moveTo(0,i*CELL); ctx.lineTo(240,i*CELL); ctx.stroke(); }
-    ctx.globalAlpha = 1;
-    tGame.board.forEach((row, r) => row.forEach((c, col) => {
-      if (c) { ctx.fillStyle = c; ctx.fillRect(col*CELL+1, r*CELL+1, CELL-2, CELL-2); }
-    }));
-    if (tGame.piece) {
-      tGame.piece.shape.forEach((row, r) => row.forEach((val, c) => {
-        if (val) { ctx.fillStyle = tGame.piece.color; ctx.fillRect((tGame.pos.x+c)*CELL+1, (tGame.pos.y+r)*CELL+1, CELL-2, CELL-2); }
-      }));
-    }
-  }
-
-  const loop = setInterval(() => tGame.tick(), 500);
-  const keyH = (e) => {
-    if (!win.classList.contains('focused')) return;
-    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) e.preventDefault();
-    if (e.key === 'ArrowLeft') tetrisMove('left');
-    if (e.key === 'ArrowRight') tetrisMove('right');
-    if (e.key === 'ArrowDown') tetrisMove('down');
-    if (e.key === 'ArrowUp') tetrisMove('rotate');
-  };
-  document.addEventListener('keydown', keyH);
-  const baseCleanup = win._cleanup;
-  win._cleanup = () => { clearInterval(loop); document.removeEventListener('keydown', keyH); if (baseCleanup) baseCleanup(); };
-  drawT();
-}
-
-// =====================================================================
-// 2048 (fix direcciones)
-// =====================================================================
+/* =====================================================================
+   2048
+   ===================================================================== */
 let g2048;
-function slideRow(row, scoreRef) {
+function slideRow(row, ref) {
   let arr = row.filter(v => v);
   let merged = []; let i = 0;
   while (i < arr.length) {
     if (arr[i] === arr[i+1]) {
       const v = arr[i] * 2;
       merged.push(v);
-      scoreRef.score += v;
+      ref.score += v;
       i += 2;
-    } else {
-      merged.push(arr[i]);
-      i++;
-    }
+    } else { merged.push(arr[i]); i++; }
   }
   while (merged.length < 4) merged.push(0);
   return merged;
@@ -1683,7 +2313,6 @@ window.move2048 = (dir) => {
   if (!g2048) return;
   const before = JSON.stringify(g2048.grid);
   const ref = { score: g2048.score };
-
   if (dir === 'left' || dir === 'right') {
     for (let r = 0; r < 4; r++) {
       let row = g2048.grid[r];
@@ -1702,12 +2331,13 @@ window.move2048 = (dir) => {
     }
   }
   g2048.score = ref.score;
-
   if (JSON.stringify(g2048.grid) !== before) {
     g2048.spawn();
     g2048.draw();
     document.getElementById('g2048Score').textContent = g2048.score;
     playBeep(600, 0.04);
+    const maxTile = Math.max(...g2048.grid.flat());
+    Achievements.check('score_2048', g2048.score, { maxTile });
   }
 };
 function start2048(win) {
@@ -1737,49 +2367,87 @@ function start2048(win) {
     move2048(e.key.replace('Arrow','').toLowerCase());
   };
   document.addEventListener('keydown', keyH);
-  const baseCleanup = win._cleanup;
-  win._cleanup = () => { document.removeEventListener('keydown', keyH); if (baseCleanup) baseCleanup(); };
+  const base = win._cleanup;
+  win._cleanup = () => { document.removeEventListener('keydown', keyH); if (base) base(); };
 }
 
-// =====================================================================
-// HACK
-// =====================================================================
+/* =====================================================================
+   HACK
+   ===================================================================== */
 function startHack(win) {
   const timerEl = win.querySelector('#hackTimer'), input = win.querySelector('#hackInput'), log = win.querySelector('#hackLog');
   const target = String(Math.floor(Math.random()*9000)+1000);
-  input.focus(); let time = 15;
+  input.focus();
+  let time = 15;
   const loop = setInterval(() => {
-    time--; timerEl.textContent = time + 's';
+    time--;
+    timerEl.textContent = time + 's';
     if (time <= 0) {
-      clearInterval(loop); input.disabled = true;
+      clearInterval(loop);
+      input.disabled = true;
       timerEl.textContent = 'LOCKED';
       log.innerHTML = `<span style="color:red">Bloqueado. Pass: ${target}</span>`;
       playBeep(100, 0.5);
     }
   }, 1000);
-
   input.oninput = () => {
     if (input.value === target) {
-      clearInterval(loop); input.disabled = true;
-      timerEl.textContent = 'GRANTED'; timerEl.style.color = 'var(--text-primary)';
+      clearInterval(loop);
+      input.disabled = true;
+      timerEl.textContent = 'GRANTED';
+      timerEl.style.color = 'var(--text-primary)';
       log.innerHTML = `<span style="color:var(--text-primary)">✅ ACCESO CONCEDIDO</span>`;
       playBeep(1200, 0.2);
+      Achievements.check('hack_win');
+      Leaderboard.submit('hack', 1000 - (15 - time) * 10, { timeLeft: time });
     } else if (input.value.length === 4) {
       log.innerHTML += `<div style="color:red">Rechazado: ${input.value}</div>`;
       input.value = '';
     }
   };
-  const baseCleanup = win._cleanup;
-  win._cleanup = () => { clearInterval(loop); if (baseCleanup) baseCleanup(); };
+  const base = win._cleanup;
+  win._cleanup = () => { clearInterval(loop); if (base) base(); };
 }
 
-// =====================================================================
-// DOCK Y BOOT
-// =====================================================================
+/* =====================================================================
+   DRUM
+   ===================================================================== */
+function startDrum(win) {
+  if (State.drum.playing) return;
+  State.drum.playing = true;
+  State.drum.currentStep = 0;
+  const stepMs = (60 / State.drum.bpm) * 1000 / 4;
+  const freqs = [80, 200, 600, 1200];
+  State.drum.timer = setInterval(() => {
+    const s = State.drum.currentStep;
+    for (let c = 0; c < 4; c++) {
+      if (State.drum.grid[c][s]) playBeep(freqs[c], 0.06, 'sine', 0.12);
+    }
+    win.querySelectorAll('.drum-cell.playing').forEach(el => el.classList.remove('playing'));
+    win.querySelectorAll(`.drum-cell[data-s="${s}"]`).forEach(el => el.classList.add('playing'));
+    State.drum.currentStep = (s + 1) % 16;
+  }, stepMs);
+  Achievements.check('drum_played');
+}
+function stopDrum() {
+  State.drum.playing = false;
+  if (State.drum.timer) { clearInterval(State.drum.timer); State.drum.timer = null; }
+  document.querySelectorAll('.drum-cell.playing').forEach(el => el.classList.remove('playing'));
+}
+function clearDrum() {
+  State.drum.grid = Array.from({ length: 4 }, () => Array(16).fill(false));
+  document.querySelectorAll('.drum-cell.on').forEach(el => el.classList.remove('on'));
+}
+
+/* =====================================================================
+   DOCK INIT
+   ===================================================================== */
 function initDock() {
   document.querySelectorAll('[data-open]').forEach(btn => {
+    if (btn.closest('#kioskBar')) return;
     btn.onclick = (e) => {
-      e.stopPropagation(); const type = btn.dataset.open;
+      e.stopPropagation();
+      const type = btn.dataset.open;
       playBeep(700, 0.05);
       if (State.windows[type]) bringToFront(type);
       else if (BUILDERS[type]) BUILDERS[type]();
@@ -1790,32 +2458,53 @@ function initDock() {
     e.stopPropagation();
     document.getElementById('dockMenu').classList.toggle('open');
   };
-  document.addEventListener('click', (e) => { if (!e.target.closest('.dock-menu-wrap')) closeDockMenu(); });
-
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.dock-menu-wrap')) closeDockMenu();
+  });
   document.getElementById('liteToggle').onclick = toggleLiteMode;
   document.getElementById('helpMenuItem').onclick = () => {
-    document.getElementById('helpOverlay').style.display = 'flex';
+    document.getElementById('helpOverlay').classList.add('open');
+    closeDockMenu();
+  };
+  document.getElementById('kioskMenuItem').onclick = () => {
+    Kiosk.enter();
     closeDockMenu();
   };
   document.getElementById('modeToggle').onclick = () => {
     document.body.classList.toggle('mobile-mode');
     setTimeout(retileWindows, 100);
   };
+  // Kiosk bar
+  document.querySelectorAll('#kioskBar .kiosk-game').forEach(btn => {
+    btn.onclick = () => {
+      const type = btn.dataset.open;
+      playBeep(700, 0.05);
+      if (State.windows[type]) bringToFront(type);
+      else if (BUILDERS[type]) BUILDERS[type]();
+      document.querySelectorAll('#kioskBar .kiosk-game').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    };
+  });
+  document.getElementById('kioskExit').onclick = () => Kiosk.exit();
 }
 function closeDockMenu() { document.getElementById('dockMenu').classList.remove('open'); }
-window.closeHelp = () => document.getElementById('helpOverlay').style.display = 'none';
 
+/* =====================================================================
+   INIT
+   ===================================================================== */
 async function init() {
-  const savedTheme = localStorage.getItem('tui-theme') || '#00ff9c'; applyTheme(savedTheme);
+  const savedTheme = localStorage.getItem('tui-theme') || '#00ff9c';
+  applyTheme(savedTheme);
   if (localStorage.getItem('tui-lite') === 'true') toggleLiteMode();
 
-  initMatrix(); initDock();
+  initMatrix();
+  initDock();
 
-  const bootLines = ['[ OK ] Initializing v7.8...', '[ OK ] Loading Modules...', '[ OK ] 🐱 MEOW. Ready.'];
+  const bootLines = ['[ OK ] Initializing v8.1...', '[ OK ] Loading Modules...', '[ OK ] 🔔 Notifications ready', '[ OK ] 🐱 MEOW. Ready.'];
   const bEl = document.getElementById('bootLines');
   for (let i = 0; i < bootLines.length; i++) {
     bEl.innerHTML += `<div style="opacity:0;animation:bootLine 0.2s forwards;">${bootLines[i]}</div>`;
-    await new Promise(r => setTimeout(r, 200));
+    await new Promise(r => setTimeout(r, 180));
   }
   document.getElementById('bootScreen').style.opacity = 0;
   setTimeout(() => document.getElementById('bootScreen').remove(), 600);
@@ -1823,7 +2512,21 @@ async function init() {
   BUILDERS.system();
   setTimeout(() => BUILDERS.about(), 300);
 
+  // Atajos de teclado globales
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && Kiosk.handleEsc()) { e.preventDefault(); return; }
+    if (e.altKey && e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+      Kiosk.toggle();
+      e.preventDefault();
+      return;
+    }
+    if (Kiosk.active) {
+      if (e.altKey && ['q','Q','m','M'].includes(e.key)) {
+        toast('🔒 Atajo bloqueado en Kiosko', true);
+        e.preventDefault();
+        return;
+      }
+    }
     if (e.altKey) {
       if (e.key === 'q' || e.key === 'Q') { if (State.focusedWindowId) closeWindow(State.focusedWindowId); e.preventDefault(); }
       if (e.key === 'k' || e.key === 'K') { BUILDERS.shell(); e.preventDefault(); }
