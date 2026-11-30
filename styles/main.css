@@ -1,0 +1,121 @@
+
+
+/* =====================================================================
+   MOBILE POLISH v8.2
+   ===================================================================== */
+@supports (padding: max(0px)) {
+  #dock { bottom: max(12px, env(safe-area-inset-bottom)); }
+  #kioskBar { bottom: max(10px, env(safe-area-inset-bottom)); }
+  .toast { bottom: max(90px, calc(env(safe-area-inset-bottom) + 80px)); right: max(24px, env(safe-area-inset-right)); }
+}
+
+/* Touch targets cómodos (min 44px) */
+@media (hover: none) and (pointer: coarse) {
+  .dock-btn { min-width: 48px; min-height: 48px; }
+  .dpad-btn { min-height: 56px; font-size: 1.5rem; }
+  .app-btn { min-height: 48px; }
+  .dock-menu-item { min-height: 44px; }
+  .window-dots span { min-width: 14px; min-height: 14px; }
+  .modal-btn { min-height: 44px; padding: 10px 18px; }
+  .calc-btn { min-height: 48px; font-size: 1rem; }
+}
+
+/* Prevenir zoom accidental al tocar */
+button, a, input, textarea, .dock-btn, .dpad-btn, .piano-key, .drum-cell, .calc-btn, .swatch {
+  touch-action: manipulation;
+}
+
+/* Viewport real (evita barra de URL que corta) */
+@media (max-width: 768px) {
+  body.mobile-mode {
+    min-height: 100dvh;
+  }
+  body.mobile-mode #desktop {
+    min-height: 100dvh;
+    padding-bottom: max(110px, calc(env(safe-area-inset-bottom) + 100px));
+  }
+  body.mobile-mode #dock {
+    border-radius: 20px;
+    padding: 8px 10px;
+    gap: 6px;
+    /* Scroll suave con snap */
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.mobile-mode .dock-btn {
+    scroll-snap-align: start;
+    width: 44px; height: 44px;
+    font-size: 1.2rem;
+  }
+  body.mobile-mode .window-body {
+    padding: 14px;
+  }
+  body.mobile-mode .modal-content {
+    padding: 18px;
+    max-width: calc(100vw - 32px);
+  }
+  body.mobile-mode .help-overlay > div {
+    padding: 16px !important;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+  }
+  body.mobile-mode .window-header {
+    padding: 12px;
+  }
+  /* Toast más grande y legible */
+  body.mobile-mode .toast {
+    left: 16px; right: 16px;
+    bottom: max(100px, calc(env(safe-area-inset-bottom) + 90px));
+    max-width: none;
+    font-size: 0.85rem;
+    padding: 12px 16px;
+    text-align: center;
+  }
+  /* Dpad más grande en móvil */
+  body.mobile-mode .dpad {
+    width: 200px;
+    gap: 8px;
+  }
+  body.mobile-mode .dpad-btn {
+    padding: 18px;
+    font-size: 1.6rem;
+  }
+  /* Prevenir scroll bounce en modales */
+  body.mobile-mode .modal-backdrop { overscroll-behavior: contain; }
+  /* Teclado virtual: evitar que el dock tape el input */
+  body.mobile-mode #shellInput:focus ~ #dock { display: none; }
+}
+
+/* Modo landscape móvil (dpad en columna lateral) */
+@media (max-width: 900px) and (orientation: landscape) and (hover: none) {
+  body.mobile-mode #desktop {
+    padding-bottom: 80px;
+  }
+  body.mobile-mode .dpad {
+    position: fixed;
+    right: 8px;
+    bottom: 100px;
+    width: 140px;
+    z-index: 100;
+  }
+}
+
+/* Prevent pull-to-refresh accidental en juegos */
+body.mobile-mode .game-window,
+body.mobile-mode canvas {
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+/* Swipe gesture hint (para gestos futuros) */
+.no-select { -webkit-user-select: none; user-select: none; }
+
+/* Reduce motion para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #matrix { display: none; }
+}
