@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><title>Tests</title>
+<style>
+body { background: #0a0e14; color: #00ff9c; font-family: monospace; padding: 20px; user-select: text; }
+h1 { color: #ffd580; margin-bottom: 16px; }
+.summary { padding: 12px; border-radius: 6px; margin-bottom: 16px; font-weight: bold; }
+.summary.ok { background: rgba(0,255,156,0.1); border: 1px solid #00ff9c; color: #00ff9c; }
+.summary.fail { background: rgba(255,85,85,0.1); border: 1px solid #ff5555; color: #ff5555; }
+.suite { margin-bottom: 16px; }
+.suite-title { color: #39d0d8; font-weight: bold; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px dashed #30363d; }
+.case { padding: 6px 10px; margin: 3px 0; border-radius: 4px; font-size: 0.82rem; }
+.case.pass { background: rgba(0,255,156,0.05); border-left: 3px solid #00ff9c; }
+.case.fail { background: rgba(255,85,85,0.08); border-left: 3px solid #ff5555; color: #ff5555; }
+</style>
+</head>
+<body>
+<h1>🧪 Quantum-TUI · Tests</h1>
+<div id="summary" class="summary">Cargando...</div>
+<div id="results"></div>
+<iframe src="index.html" style="display:none;"></iframe>
+<script>
+window.addEventListener('load', () => setTimeout(run, 800));
+const res = [];
+let cur = null;
+function suite(n){ cur = { name: n, tests: [] }; res.push(cur); }
+function ok(cond, name, msg=''){ cur.tests.push({ name, pass: !!cond, msg: cond ? '' : msg }); }
+function eq(a, b, name){ ok(a === b, name, `Esperado: ${JSON.stringify(b)} · Recibido: ${JSON.stringify(a)}`); }
+function throws(fn, name, pattern){ try { fn(); ok(false, name, 'Esperaba excepción'); } catch(e){ ok(!pattern || pattern.test(e.message), name, pattern && !pattern.test(e.message) ? `Error: ${e.message}` : ''); } }
+function run() {
+  const T = window.frames[0].TUI || window.TUI;
+  if (!T) { document.getElementById('summary').textContent = '❌ Abre desde la carpeta del index.html'; document.getElementById('summary').className = 'summary fail'; return; }
+
+  suite('Calc');
+  eq(T.Calc.eval('2+2'), 4, 'Suma');
+  eq(T.Calc.eval('2+3*4'), 14, 'Precedencia');
+  eq(T.Calc.eval('2^3^2'), 512, 'Potencia derecha');
+  eq(T.Calc.eval('(2+3)*4'), 20, 'Paréntesis');
+  eq(Math.round(T.Calc.eval('sqrt(16)')), 4, 'sqrt');
+  throws(() => T.Calc.eval('5/0'), 'Div/0', /cero/i);
+  throws(() => T.Calc.eval('2+'), 'Incompleta', /incompleta/i);
+
+  suite('Utils');
+  eq(T.escapeHtml('<script>'), '&lt;script&gt;', 'escapeHtml');
+  eq(typeof T.toast, 'function', 'toast');
+  eq(typeof T.playBeep, 'function', 'playBeep');
+  eq(typeof T.createWindow, 'function', 'createWindow');
+
+  suite('Extensions');
+  eq(typeof T.BUILDERS.pomodoro, 'function', 'Pomodoro');
+  eq(typeof T.BUILDERS.minesweeper, 'function', 'Buscaminas');
+  eq(typeof T.BUILDERS.notes, 'function', 'Notas');
+  eq(typeof window.Debug, 'object', 'Debug module');
+
+  suite('Leaderboard');
+  const LB = T.Leaderboard;
+  const snap = JSON.parse(JSON.stringify(LB.data));
+  localStorage.removeItem(LB.KEY); LB.load();
+  LB.submit('test', 100); LB.submit('test', 200); LB.submit('test', 50);
+  eq(LB.best('test'), 200, 'Best');
+  eq(LB.top('test', 2)[0].score, 200, 'Top ordenado');
+  LB.data = snap; LB.save();
+
+  render();
+}
+function render() {
+  const r = document.getElementById('results'), s = document.getElementById('summary');
+  let tp = 0, tf = 0;
+  res.forEach(su => {
+    const div = document.createElement('div'); div.className = 'suite';
+    const p = su.tests.filter(t => t.pass).length, f = su.tests.length - p;
+    tp += p; tf += f;
+    div.innerHTML = `<div class="suite-title">${su.name} <span style="color:#6e7681;font-size:0.75rem;">(${p}/${su.tests.length})</span></div>`;
+    su.tests.forEach(t => {
+      const c = document.createElement('div'); c.className = 'case ' + (t.pass ? 'pass' : 'fail');
+      c.innerHTML = `${t.pass ? '✅' : '❌'} ${t.name}${t.msg ? `<div style="font-size:0.75rem;">${t.msg}</div>` : ''}`;
+      div.appendChild(c);
+    });
+    r.appendChild(div);
+  });
+  s.className = 'summary ' + (tf === 0 ? 'ok' : 'fail');
+  s.textContent = tf === 0 ? `✅ TODOS PASARON · ${tp}/${tp+tf}` : `❌ ${tf} fallidos · ${tp}/${tp+tf}`;
+}
+</script>
+</body>
+</html>
