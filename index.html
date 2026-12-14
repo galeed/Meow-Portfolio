@@ -18,7 +18,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{font-size:14px}
 body{background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-mono);font-size:1rem;line-height:1.5;min-height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
-#matrix{position:fixed;inset:0;z-index:0;opacity:.35;pointer-events:none;transition:opacity .3s;contain:strict}
+#matrix{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none;transition:opacity .3s;width:100vw;height:100vh;display:block}
 body.lite-mode #matrix{opacity:.05}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 3px);animation:scanline 8s linear infinite}
 body.lite-mode::before,body.lite-mode::after{display:none}
@@ -121,7 +121,7 @@ body.kiosk-mode #desktop{background:#000}
 .help-overlay{position:fixed;inset:0;background:rgba(10,14,20,.92);backdrop-filter:blur(4px);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
 .help-overlay.open{display:flex}
 .toast{position:fixed;bottom:90px;right:24px;background:var(--bg-panel);border:1px solid var(--border-primary);color:var(--text-primary);padding:8px 16px;border-radius:4px;font-size:.8rem;box-shadow:var(--glow);z-index:10001;opacity:0;transform:translateY(10px);transition:all .3s ease;pointer-events:none;max-width:320px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}#matrix{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}#matrix{opacity:.25}}
 .cp-overlay{animation:fadeIn .12s ease-out}
 #confettiCanvas{pointer-events:none}
 @media (hover:none){#installPWA{display:none}}
@@ -230,28 +230,93 @@ function playNote(freq){if(!State.soundEnabled)return;try{const c=getAudioCtx(),
 
 /* ============ MATRIX (optimizado con rAF) ============ */
 function initMatrix(){
-  const canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d',{alpha:true});
-  let w,h,cols,drops,lastFrame=0;
-  const chars='アイウエオカキクケコ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const fs=IS_MOBILE?16:14;
-  const fps=IS_MOBILE?24:45;
-  const interval=1000/fps;
-  function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;cols=Math.floor(w/fs);drops=Array(cols).fill(1)}
-  resize();window.addEventListener('resize',resize,{passive:true});
-  function draw(t){
-    if(t-lastFrame<interval){requestAnimationFrame(draw);return}
-    lastFrame=t;
-    ctx.fillStyle='rgba(10,14,20,0.08)';ctx.fillRect(0,0,w,h);ctx.font=fs+'px monospace';
-    const primaryColor=cssVar('--text-primary');
-    for(let i=0;i<drops.length;i++){
-      const ch=chars[Math.floor(Math.random()*chars.length)],x=i*fs,y=drops[i]*fs,r=Math.random();
-      if(r>.98){ctx.fillStyle='#fff';ctx.shadowBlur=10;ctx.shadowColor=primaryColor}
-      else if(r>.9){ctx.fillStyle=primaryColor;ctx.shadowBlur=4;ctx.shadowColor=primaryColor}
-      else{ctx.fillStyle=primaryColor;ctx.globalAlpha=.75;ctx.shadowBlur=0}
-      ctx.fillText(ch,x,y);ctx.globalAlpha=1;ctx.shadowBlur=0;
-      if(y>h&&Math.random()>.975)drops[i]=0;
-      drops[i]++;
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let w, h, cols, drops, speeds, lastFrame = 0;
+
+  // Charset Matrix clásico: katakana + latin + símbolos
+  const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*()[]{}<>';
+
+  const fs = IS_MOBILE ? 14 : 16;
+  const fps = reducedMotion ? 10 : (IS_MOBILE ? 22 : 35);
+  const interval = 1000 / fps;
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    cols = Math.floor(w / fs);
+    drops = [];
+    speeds = [];
+    for(let i = 0; i < cols; i++){
+      // Empezar en posición aleatoria arriba (fuera de pantalla) para no arrancar alineados
+      drops[i] = Math.random() * -60;
+      speeds[i] = 0.6 + Math.random() * 1.2;
     }
+  }
+  resize();
+  window.addEventListener('resize', resize, {passive: true});
+
+  // Rellenar de negro para que la primera estela arranque limpia
+  ctx.fillStyle = '#0a0e14';
+  ctx.fillRect(0, 0, w, h);
+
+  function draw(t){
+    if(t - lastFrame < interval){ requestAnimationFrame(draw); return; }
+    lastFrame = t;
+
+    // ESTELA: capa semitransparente encima de cada frame
+    // 0.06 = estelas MUY largas (Matrix clásico) · 0.12 = estelas cortas
+    ctx.fillStyle = 'rgba(10, 14, 20, 0.06)';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.font = fs + 'px monospace';
+    ctx.textBaseline = 'top';
+
+    const primaryColor = cssVar('--text-primary');
+
+    for(let i = 0; i < cols; i++){
+      const ch = chars[Math.floor(Math.random() * chars.length)];
+      const x = i * fs;
+      const y = drops[i] * fs;
+
+      // Solo dibujar si está dentro de los límites visibles
+      if(y >= -fs && y < h + fs){
+        const r = Math.random();
+
+        if(r > 0.96){
+          // Cabeza brillante (blanca + glow intenso)
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = primaryColor;
+          ctx.globalAlpha = 1;
+        } else if(r > 0.82){
+          // Cerca de la cabeza: verde brillante con glow
+          ctx.fillStyle = primaryColor;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = primaryColor;
+          ctx.globalAlpha = 1;
+        } else {
+          // Cola: verde con alpha variable (crea profundidad)
+          ctx.fillStyle = primaryColor;
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = 0.3 + Math.random() * 0.5;
+        }
+
+        ctx.fillText(ch, x, y);
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+
+      // Reiniciar columna cuando llega al fondo
+      if(y > h && Math.random() > 0.98){
+        drops[i] = Math.random() * -20;
+        speeds[i] = 0.6 + Math.random() * 1.2;
+      }
+      drops[i] += speeds[i];
+    }
+
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
@@ -600,7 +665,7 @@ async function init(){
   const st=localStorage.getItem('tui-theme')||'#00ff9c';
   applyTheme(st);
   if(localStorage.getItem('tui-lite')==='true')toggleLiteMode();
-  initMatrix();
+    initMatrix();
   initDock();
   const bl=['[ OK ] Initializing v8.3.1...','[ OK ] Loading Modules...','[ OK ] 🐛 Debug ready','[ OK ] 🎨 Command Palette ready','[ OK ] 📡 Sync ready','[ OK ] 🐱 MEOW. Ready.'];
   const bE=document.getElementById('bootLines');
